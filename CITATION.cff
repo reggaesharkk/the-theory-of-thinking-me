@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the exact repository revision for the result used."
+title: "The Theory of Me"
+authors:
+  - family-names: Upadhyay
+    given-names: Prince
+    orcid: "https://orcid.org/0009-0002-1170-4487"
+repository-code: "https://github.com/reggaesharkk/the-theory-of-thinking-me"
+type: software
