@@ -1,0 +1,11 @@
+# Focused novelty and literature audit
+
+This is a focused baseline check, not a systematic review. It is intended to prevent familiar methods from being relabeled as new results.
+
+- The constant-input convergence argument is an application of cooperative-system order and comparison methods. Hirsch's work establishes broad convergence results for cooperative systems and discusses why the conclusions require their hypotheses; the model-specific squeeze proof here uses its own lower and upper solutions. See [Hirsch, *Systems of Differential Equations That Are Competitive or Cooperative II* (1985)](https://doi.org/10.1137/0516030).
+- The finite-state query-and-counterexample setting is established active automata learning. The current brute-force candidate filter is a small transparent variant of a standard identification problem, not a new learning algorithm. See [Angluin, *Learning Regular Sets from Queries and Counterexamples* (1987)](https://doi.org/10.1016/0890-5401(87)90052-6).
+- Learning a predictive model of a robot's own morphology/dynamics has direct prior art. Kwiatkowski and Lipson report task-agnostic robot self-modeling in [Science Robotics (2019)](https://doi.org/10.1126/scirobotics.aau9354); later work studies visual self-modeling for dynamics prediction and adaptation ([Hu, Chen & Lipson (2025)](https://doi.org/10.1038/s44182-025-00031-6)). The current finite machine is much smaller and makes no precedence claim.
+- Saddle-node branches, local eigenvalue classification, Routh–Hurwitz tests, and cooperative comparison are standard mathematical techniques. The exact threshold polynomial and root enclosure are model-specific calculations; no priority claim is made for them.
+- The broad families of system identification, causal intervention, autopoiesis, self-reproducing automata, recursive improvement, and cosmological self-consistency were not systematically surveyed here. No claim of novelty, external use, physical cosmology, or resolution of consciousness is made.
+
+Classification: standard mathematics for comparison/stability/learning; a new application of exact elimination to this chosen feedback equation; a model-specific algebraic threshold result that still needs independent review; open work on operational self-modeling and recursive preservation. A scholarly novelty claim is premature.

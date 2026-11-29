@@ -1,0 +1,41 @@
+{
+  "assertions_active": false,
+  "grid_proxy_rounded": {
+    "a=0.2,c=0.2": 0.050877,
+    "a=0.2,c=1": 0.245208,
+    "a=0.2,c=2.5": 0.370629,
+    "a=1.2,c=0.2": 0.260495,
+    "a=1.2,c=1": 0.612372,
+    "a=1.2,c=2.5": 0.742803,
+    "a=2.5,c=0.2": 0.324125,
+    "a=2.5,c=1": 0.687519,
+    "a=2.5,c=2.5": 0.815042
+  },
+  "interpretation": "When assertions_active is false, Python removed all three assert gates; the PASS labels below are then unconditional output, not verification.",
+  "max_residual": 7.705958382508982e-08,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "proxy": 0.6123722665509889,
+  "proxy_rounded": 0.612372,
+  "python": "3.12.10",
+  "reported_gate_labels": [
+    "PASS",
+    "PASS",
+    "PASS"
+  ],
+  "rounded": [
+    0.832932,
+    0.7352,
+    1.454134
+  ],
+  "state": [
+    0.8329324014724332,
+    0.7352004381969718,
+    1.4541336976638903
+  ],
+  "state_hex": [
+    "0x1.aa761da034a7dp-1",
+    "0x1.786c311c1f297p-1",
+    "0x1.74421b237a5bap+0"
+  ]
+}
+EXIT_CODE=0

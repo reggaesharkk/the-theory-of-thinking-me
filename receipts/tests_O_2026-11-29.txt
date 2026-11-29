@@ -1,0 +1,21 @@
+test_bounded_observer_rejects_budget_overrun (test_research.ArtificialWorldTests.test_bounded_observer_rejects_budget_overrun) ... ok
+test_bounded_observer_updates_candidates_and_predicts_with_confidence (test_research.ArtificialWorldTests.test_bounded_observer_updates_candidates_and_predicts_with_confidence) ... ok
+test_full_query_set_reconstructs_world_up_to_state_renaming (test_research.ArtificialWorldTests.test_full_query_set_reconstructs_world_up_to_state_renaming) ... ok
+test_information_score_is_entropy_reduction_not_reconstruction_score (test_research.ArtificialWorldTests.test_information_score_is_entropy_reduction_not_reconstruction_score) ... ok
+test_noise_replay_is_seeded (test_research.ArtificialWorldTests.test_noise_replay_is_seeded) ... ok
+test_nonidentifiable_unreachable_rules (test_research.ArtificialWorldTests.test_nonidentifiable_unreachable_rules) ... ok
+test_self_model_score_is_independent_of_world_reconstruction (test_research.ArtificialWorldTests.test_self_model_score_is_independent_of_world_reconstruction) ... ok
+test_world_is_finite_and_candidate_budget_is_exact (test_research.ArtificialWorldTests.test_world_is_finite_and_candidate_budget_is_exact) ... ok
+test_equilibrium_is_a_zero_of_the_original_vector_field (test_research.ConstantInputTests.test_equilibrium_is_a_zero_of_the_original_vector_field) ... ok
+test_exactly_replayed_euler_values_round_to_historical_record (test_research.ConstantInputTests.test_exactly_replayed_euler_values_round_to_historical_record) ... ok
+test_zero_input_limit (test_research.ConstantInputTests.test_zero_input_limit) ... ok
+test_external_input_box_bound (test_research.EndogenousTests.test_external_input_box_bound) ... ok
+test_extinction_has_hurwitz_triangular_linearization (test_research.EndogenousTests.test_extinction_has_hurwitz_triangular_linearization) ... ok
+test_bounded_periodic_input_keeps_state_in_domain (test_research.VariableInputTests.test_bounded_periodic_input_keeps_state_in_domain) ... ok
+test_decay_input_drives_state_to_zero (test_research.VariableInputTests.test_decay_input_drives_state_to_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.370s
+
+OK
+EXIT_CODE=0

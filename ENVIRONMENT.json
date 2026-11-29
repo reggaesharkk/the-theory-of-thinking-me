@@ -1,0 +1,45 @@
+{
+  "verification_date": "2026-11-29",
+  "windows_arm64": {
+    "os": "Windows 11 ARM64",
+    "python": "CPython 3.12.10",
+    "machine": "ARM64",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "windows_powershell": "5.1.26100.9974",
+    "lean": {
+      "version": "4.35.0",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "binary_architecture": "x86_64-w64-windows-gnu",
+      "host_architecture": "ARM64"
+    }
+  },
+  "ubuntu_wsl2_arm64": {
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "aarch64",
+    "libc": "glibc 2.43",
+    "system_python": "CPython 3.14.4",
+    "system_numpy": "2.3.5",
+    "system_sympy": "not installed",
+    "research_environment": {
+      "isolation": "temporary virtual environment; no system packages changed",
+      "python": "CPython 3.14.4",
+      "numpy": "2.3.5 (system site packages)",
+      "sympy": "1.14.0"
+    },
+    "lean": {
+      "version": "4.35.0",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "binary_architecture": "aarch64-unknown-linux-gnu",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lake_build_status": "success_default_core_target",
+      "optional_mathlib_target_status": "not_compiled_missing_imported_olean_cache",
+      "targeted_cache_attempt": "stopped_after_silent_run"
+    }
+  },
+  "random_seed": 20261129,
+  "source_hash_methods": [
+    "Windows Get-FileHash SHA256",
+    "Python hashlib.sha256"
+  ]
+}

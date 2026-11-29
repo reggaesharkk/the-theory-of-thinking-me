@@ -1,0 +1,178 @@
+{
+  "classification": "EXACT_ARITHMETIC_VERIFIED",
+  "critical_point_numeric": {
+    "Gamma": 0.8192720266155238,
+    "Psi": 0.5661837572546449,
+    "R": 0.39153703905018683,
+    "T": 0.2290853819477238,
+    "alpha_at_beta_0_35": 0.46916853982712575,
+    "k": 1.3404815423632166
+  },
+  "fold_jacobian_numeric": {
+    "Gamma": 0.8192720266155238,
+    "Psi": 0.5661837572546449,
+    "R": 0.39153703905018683,
+    "T": 0.2290853819477238,
+    "alpha": 0.46916853982712575,
+    "classification_at_sample": "nonhyperbolic fold candidate",
+    "eigenvalues": [
+      [
+        7.6759668742249e-17,
+        0.0
+      ],
+      [
+        -0.8385983822029156,
+        0.30608758497953087
+      ],
+      [
+        -0.8385983822029156,
+        -0.30608758497953087
+      ],
+      [
+        -0.4935663477078318,
+        0.0
+      ]
+    ],
+    "k": 1.3404815423632166,
+    "spectral_abscissa": 7.6759668742249e-17
+  },
+  "k_1_5_positive_branches": [
+    {
+      "Gamma": 0.670511148199717,
+      "Psi": 0.4749561424840643,
+      "R": 0.2713808393442535,
+      "T": 0.162016553294549,
+      "alpha": 0.5249999999999999,
+      "classification_at_sample": "saddle/unstable",
+      "eigenvalues": [
+        [
+          0.06373273695494408,
+          0.0
+        ],
+        [
+          -0.7573858168136303,
+          0.3094596781860498
+        ],
+        [
+          -0.7573858168136303,
+          -0.3094596781860498
+        ],
+        [
+          -0.4683719770986978,
+          0.0
+        ]
+      ],
+      "k": 1.5,
+      "spectral_abscissa": 0.06373273695494408
+    },
+    {
+      "Gamma": 0.9616897196333262,
+      "Psi": 0.6355667426438152,
+      "R": 0.5231960007612314,
+      "T": 0.3327946615235934,
+      "alpha": 0.5249999999999999,
+      "classification_at_sample": "stable",
+      "eigenvalues": [
+        [
+          -0.09211374884886671,
+          0.0
+        ],
+        [
+          -0.9538232384208536,
+          0.2932315335140474
+        ],
+        [
+          -0.9538232384208536,
+          -0.2932315335140474
+        ],
+        [
+          -0.5320661591872138,
+          0.0
+        ]
+      ],
+      "k": 1.5,
+      "spectral_abscissa": -0.09211374884886671
+    }
+  ],
+  "notes": [
+    "The threshold polynomial interval is exact-rational/Sturm isolated; branch eigenvalues are floating-point diagnostics.",
+    "The extinction equilibrium exists and is locally stable for every positive alpha and beta.",
+    "The k=1.5 lower branch is a saddle and the upper branch is locally stable in this sampled model."
+  ],
+  "parameters": {
+    "T_max": 1.0,
+    "a": 1.2,
+    "b": 0.35,
+    "c": 1.0,
+    "d": 0.3,
+    "e": 0.55,
+    "f": 0.25,
+    "g": 0.45
+  },
+  "threshold_certificate": {
+    "P_R_T": "3*(400*R**2*T**2 + 880*R**2*T + 210*R**2 - 280*R*T**2 - 880*R*T + 63*R - 120*T**2)/4000",
+    "alpha_crit_interval_beta_0_35": [
+      "234584269913/500000000000",
+      "938337079659/2000000000000"
+    ],
+    "alpha_crit_interval_decimal": [
+      "0.469168539826000",
+      "0.469168539829500"
+    ],
+    "exact_rectangle_k_enclosure_inside_isolated_interval": true,
+    "kcrit_endpoint_signs": [
+      -1,
+      1
+    ],
+    "kcrit_interval": [
+      "33512038559/25000000000",
+      "134048154237/100000000000"
+    ],
+    "kcrit_interval_decimal": [
+      "1.34048154236000",
+      "1.34048154237000"
+    ],
+    "kcrit_root_count_in_interval": 1,
+    "physical_branch_log_derivative_endpoint_signs": [
+      -1,
+      1
+    ],
+    "physical_r_endpoint_decimal": [
+      "0.391537039050150104",
+      "0.391537039050304728"
+    ],
+    "stationary_derivative_root_count_in_interval": 0,
+    "stationary_polynomial": [
+      "375845184000",
+      "3411517824000",
+      "8106435754560",
+      "1027608547680",
+      "-4058081903304",
+      "1084304321100",
+      "3539915379",
+      "-17377766406"
+    ],
+    "stationary_polynomial_square_free": true,
+    "stationary_root_count_open_0_1": 1,
+    "stationary_root_interval": [
+      "2290853819477/10000000000000",
+      "1145426909739/5000000000000"
+    ],
+    "stationary_root_interval_decimal": [
+      "0.229085381947700",
+      "0.229085381947800"
+    ],
+    "threshold_polynomial": [
+      "20026353532500",
+      "-2341194001571880",
+      "69234730098312996",
+      "-44486811092716694",
+      "-105443821764848921",
+      "51179263693308400",
+      "15258984723582600",
+      "-1027908737856000"
+    ],
+    "threshold_polynomial_square_free": true
+  }
+}
+EXIT_CODE=0

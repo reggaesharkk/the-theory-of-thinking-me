@@ -1,0 +1,116 @@
+{
+  "C_B_U": {
+    "initial_state": 0,
+    "outputs": [
+      0,
+      1,
+      0
+    ],
+    "transitions": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "C_B_V": {
+    "initial_state": 0,
+    "outputs": [
+      1,
+      0,
+      0
+    ],
+    "transitions": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "D_CBU_CBV": 0.3,
+  "D_CBU_CBV_exact": "3/10",
+  "D_U_V": 0.2,
+  "D_U_V_exact": "2/10",
+  "U": {
+    "initial_state": 0,
+    "outputs": [
+      0,
+      1,
+      1
+    ],
+    "transitions": [
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "V": {
+    "initial_state": 0,
+    "outputs": [
+      1,
+      1,
+      0
+    ],
+    "transitions": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "budget_sequences": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "candidate_searches": [
+    5832,
+    5832
+  ],
+  "classification": "COUNTEREXAMPLE",
+  "consistent_candidates": [
+    486,
+    486
+  ],
+  "distance_denominator": 10,
+  "expansion_ratio": 1.5,
+  "expansion_ratio_exact": "3/2",
+  "nonexpansive": false
+}
