@@ -31,3 +31,7 @@ Terminal state rounded to six decimals: R=0.832932, Ψ=0.735200, Γ=1.454134, pr
 Section 6 arithmetic examples: -1+0.6=-0.4 and -0.5+0.6=0.1. These establish the signs only; a constant negative derivative does not by itself imply asymptotic convergence of nonnegative H.
 
 The original script reports three PASS verdicts. Its first predicate checks terminal bounds and residual, not monotonicity over all steps. The table is a transcription of the supplied output, not independent execution evidence.
+
+## Flagship manuscript v0.1 — prepublication and DOI record
+
+The supplied prepublication PDF, source ZIP and checksum sidecar are preserved byte-for-byte in the private D: archive. Their hashes are recorded in the upload manifest and preserved gate report. The archival candidate was rebuilt separately from LaTeX; no equations or historical claims changed. Reserved version DOI: 10.5281/zenodo.24688720, record ID 24688720. The Zenodo deposit remains a draft, so the DOI is reserved but not publicly registered; the actual public release date is unset. Rights: All Rights Reserved.

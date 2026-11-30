@@ -10,6 +10,17 @@ This repository develops testable mathematics motivated by three author-owned fo
 
 The original PDF bytes are preserved in original/. A separately labeled [display derivative](renderings/A_Recursive_Information_Consciousness_Cosmology_display_derivative.pdf) corrects two documented rendering defects in the cosmology PDF; the original remains authoritative. All pages of all three manuscripts were reviewed. See [the review record](docs/FOUNDATIONAL_MANUSCRIPTS.md), [operational Ψ traceability](docs/PSI_REQUIREMENTS_TRACEABILITY.md), [Book IV crosswalk](docs/BOOK_IV_RESEARCH_CROSSWALK.md), and [Phase III prospective specification](docs/PHASE_III_RESEARCH_SPECIFICATION.md).
 
+## Flagship preprint v0.1
+
+**Preprint; not peer reviewed.** Version-specific DOI reserved: 10.5281/zenodo.24688720. Zenodo draft 24688720 is not yet publicly published.
+
+- [Manuscript PDF](manuscript/v0.1/The_Theory_of_Me_v0.1.pdf)
+- [Editable LaTeX source](manuscript/v0.1/The_Theory_of_Me_v0.1_LaTeX_Source.zip)
+- [Reproducibility archive](manuscript/v0.1/The_Theory_of_Me_v0.1_Reproducibility.zip)
+- [Zenodo metadata](manuscript/v0.1/ZENODO_METADATA.md)
+
+The results use the pinned Phase II-B evidence revision fa89376e39182a696d4b39f1c6fdf218fa17e499. Public DOI registration takes effect only after the existing Zenodo draft is published.
+
 ## Phase II-B findings
 
 | Area | Finding and evidence boundary |
@@ -69,4 +80,4 @@ lake env lean TheoryOfMeMathlib.lean
 
 ## Research principles and rights
 
-Definitions and evidence classes are explicit. Numerical agreement is not a theorem. A mathematical fixed point is not evidence of physical universe generation. The three foundational manuscripts are All Rights Reserved; publication does not grant an open-source or Creative Commons license. No new license for the manuscripts, DOI, peer-review status, or external use is claimed. Existing third-party licenses and earlier express grants retain their original scope.
+Definitions and evidence classes are explicit. Numerical agreement is not a theorem. A mathematical fixed point is not evidence of physical universe generation. The foundational manuscripts and flagship manuscript v0.1 are All Rights Reserved; publication grants no open-source or Creative Commons license. The flagship preprint DOI is reserved but not yet publicly registered; peer review is not claimed. Existing third-party licenses and earlier express grants retain their original scope.

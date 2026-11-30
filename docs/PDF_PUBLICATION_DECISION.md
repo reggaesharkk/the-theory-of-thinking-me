@@ -20,3 +20,7 @@ The metadata timestamps are 10 September 2026 for the two September 10 PDFs and 
 ## Rights and content boundary
 
 The manuscripts are presented as author-owned work based on the author’s authorization. No independent scientific truth, priority, peer review, or external validation is implied by publication or by a hash. The manuscript claims remain at the evidence levels described in CLAIM_BOUNDARIES.md and BOOK_IV_RESEARCH_CROSSWALK.md.
+
+## Flagship preprint v0.1
+
+The reviewed manuscript is packaged with reserved DOI 10.5281/zenodo.24688720 for existing Zenodo draft 24688720. The DOI is not registered publicly until the draft is published. Resource type is Publication—Preprint; it is not peer reviewed. Public release date will be assigned at actual publication. Copyright © 2026 Prince Upadhyay. All Rights Reserved. No Creative Commons or open-source license is granted.

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the exact repository revision for the result used."
+message: "Cite this repository and preferred preprint; its DOI is reserved and the Zenodo draft is not yet published."
 title: "The Theory of Me"
 authors:
   - family-names: Upadhyay
@@ -7,3 +7,13 @@ authors:
     orcid: "https://orcid.org/0009-0002-1170-4487"
 repository-code: "https://github.com/reggaesharkk/the-theory-of-thinking-me"
 type: software
+preferred-citation:
+  type: article
+  title: "The Theory of Me: Mathematical Foundations of Self-Modeling, Emergence and Recursive Reconstruction"
+  authors:
+    - family-names: Upadhyay
+      given-names: Prince
+      orcid: "https://orcid.org/0009-0002-1170-4487"
+  version: "0.1"
+  doi: "10.5281/zenodo.24688720"
+  note: "Reserved version-specific DOI; Zenodo draft 24688720 is not yet publicly published. All Rights Reserved."

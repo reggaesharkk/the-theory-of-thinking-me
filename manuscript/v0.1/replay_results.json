@@ -1,0 +1,48 @@
+{
+  "stationary_polynomial": "10816000*T**7 + 98176000*T**6 + 233285440*T**5 + 29572320*T**4 - 116782696*T**3 + 31203900*T**2 + 101871*T - 500094",
+  "stationary_root_count_0_1": 1,
+  "stationary_interval_count": 1,
+  "threshold_polynomial_interval_count": 1,
+  "finite_family": {
+    "0": {
+      "queries": 1,
+      "transitions": 0,
+      "symbols": 1,
+      "classes": 2,
+      "diameter_ninths": 8,
+      "consistent_minimax_ninths": 7,
+      "lex_worst_ninths": 8,
+      "identified_classes": 0
+    },
+    "1": {
+      "queries": 3,
+      "transitions": 2,
+      "symbols": 5,
+      "classes": 8,
+      "diameter_ninths": 8,
+      "consistent_minimax_ninths": 7,
+      "lex_worst_ninths": 8,
+      "identified_classes": 0
+    },
+    "2": {
+      "queries": 7,
+      "transitions": 10,
+      "symbols": 17,
+      "classes": 116,
+      "diameter_ninths": 8,
+      "consistent_minimax_ninths": 6,
+      "lex_worst_ninths": 8,
+      "identified_classes": 4
+    },
+    "4": {
+      "queries": 31,
+      "transitions": 98,
+      "symbols": 129,
+      "classes": 1054,
+      "diameter_ninths": 8,
+      "consistent_minimax_ninths": 6,
+      "lex_worst_ninths": 8,
+      "identified_classes": 1028
+    }
+  }
+}
