@@ -1,0 +1,27 @@
+Native WSL2 ARM64 Lean and Mathlib verification receipt
+Date: 2026-11-30
+Lean: 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Pinned Mathlib revision: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Build workspace/cache: user-selected D: volume; absolute local paths omitted
+
+The user fetched the exact pinned import cache. Captured output:
+Downloaded: 893 file(s) [attempted 893/893 = 100%]
+Decompressed 893 file(s)
+Already decompressed 893 file(s)
+
+The first compile exposed missing `noncomputable` annotations on the three real-valued definitions and a deprecated real-number import. The source was corrected to use `Mathlib.Basic.Real.Basic`, explicit `noncomputable def`s, and the module header.
+
+Command: lake build TheoryOfMeMathlib
+Captured output: [908/909] Built TheoryOfMeMathlib (97s)
+Build completed successfully (909 jobs).
+
+Final replay exit code: 0
+Captured output: Build completed successfully (909 jobs).
+
+`#print axioms` results for each of the following declarations: `[propext, Classical.choice, Quot.sound]`.
+- `nominal_polynomial_at_zero_negative_real`
+- `nominal_polynomial_at_one_positive_real`
+- `nominal_equilibrium_elimination_identity`
+- `quadratic_has_at_most_one_nonnegative_root`
+
+The three default core-target declarations remain covered by `lean_core_check_2026-11-29.txt`. No ODE-level theorem is formalized by this target.

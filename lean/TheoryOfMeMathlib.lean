@@ -1,4 +1,6 @@
-import Mathlib.Data.Real.Basic
+module
+
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -6,12 +8,12 @@ import Mathlib.Tactic.Ring
 
 /-! Additional exact identities and algebraic uniqueness lemma using the pinned Mathlib. -/
 
-def nominalPolynomialR (r : ℝ) : ℝ :=
+noncomputable def nominalPolynomialR (r : ℝ) : ℝ :=
   (447 : ℝ) / 400 * r ^ 2 - (3291 : ℝ) / 4000 * r - (9 : ℝ) / 100
 
-def nominalPsiR (r : ℝ) : ℝ := r / (r + (3 : ℝ) / 10)
+noncomputable def nominalPsiR (r : ℝ) : ℝ := r / (r + (3 : ℝ) / 10)
 
-def nominalGammaR (r : ℝ) : ℝ :=
+noncomputable def nominalGammaR (r : ℝ) : ℝ :=
   ((11 : ℝ) / 20 * nominalPsiR r + (1 : ℝ) / 4) / ((9 : ℝ) / 20)
 
 theorem nominal_polynomial_at_zero_negative_real : nominalPolynomialR 0 < 0 := by

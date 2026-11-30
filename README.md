@@ -29,7 +29,7 @@ The manuscript proposes a closure condition `C(U*)=U*` and a distance-based prox
 | Constant positive input | Forward invariance, information bounds, unique equilibrium, global attraction, and local exponential stability proved analytically |
 | Bounded time-varying input | Order comparison, finite-time perturbation bound, and convergence for asymptotically constant input proved under stated assumptions |
 | Endogenous technology feedback | New candidate extension; one fixed coefficient set has an exact rational threshold enclosure; branch spectra are numerical |
-| Lean formalization | Small exact algebra declarations checked; no ODE theorem is kernel-checked |
+| Lean formalization | Seven exact/algebraic declarations checked with Lean core and Mathlib; no ODE theorem is kernel-checked |
 | Artificial world | Bounded finite Mealy environment and non-self-modeling observer implemented; one-target results are exploratory |
 | Recursive closure | Concrete operator and fixed distance defined; a distance-expansion counterexample is preserved |
 | Self-modeling benefit | Open; prospective protocol frozen but the confirmatory observer/control study has not run |

@@ -9,12 +9,12 @@
 - **Computational work:** independent explicit Euler and RK4 implementations, 50/80-digit Decimal sensitivity replay, timestep refinement, forcing scenarios, seeded perturbations, Jacobian finite-difference check, candidate equilibrium branches, and one finite Mealy-world reconstruction study are present. Four SVG plots per platform are generated from those runs. The current Windows/WSL Euler hex values match exactly; the exact threshold certificate matches; sampled numerical branches agree within `5.6e-16`.
 - **Recursive operator:** a concrete finite operator and predeclared rule-table/behavior distances are implemented. An exact counterexample shows this operator expands a pair's distance from `2/10` to `3/10` for a fixed three-query budget.
 - **Protocol:** a prospective protocol is frozen and hashed. No confirmatory comparison has been run.
-- **Formalization:** the pinned Lean 4.35.0 default target built successfully with native WSL2 ARM64 Lean. Core checks include two exact polynomial endpoint signs and one distributivity identity. A separate Mathlib source file contains real-valued endpoint signs, an equilibrium-elimination identity, and a generic positive-root uniqueness lemma, but its target did not compile because the imported Mathlib `.olean` cache was unavailable. These declarations are not counted as verified. No ODE theorem is Lean-checked.
+- **Formalization:** both the pinned Lean 4.35.0 core target and optional Mathlib target built successfully with native WSL2 ARM64 Lean. Seven declarations are kernel-checked: two integer-scaled endpoint signs, one distributivity identity, two real endpoint signs, a real equilibrium-elimination identity, and a generic quadratic-root uniqueness lemma. The four real-valued declarations report standard dependencies on `propext`, `Classical.choice`, and `Quot.sound`. No ODE theorem is Lean-checked.
 
-## Failed or unavailable gates
+## Resolved issues and remaining gates
 
 - WSL2 system Python has NumPy but no SymPy. The full exact and numerical run was completed in a temporary virtual environment with system NumPy and SymPy 1.14.0; system Python was not changed.
-- The default native `lake build` target completed successfully and its three declaration-level `#print axioms` results were captured. The optional Mathlib target failed to elaborate because no imported Mathlib `.olean` files were cached; a targeted cache request remained silent and was stopped. The real-valued Mathlib declarations remain unverified.
+- The first Mathlib attempt failed because three real-valued definitions lacked `noncomputable` and one import was deprecated. Those issues were corrected. The pinned cache fetch then downloaded and decompressed 893 files; the corrected target built successfully with native WSL2 ARM64 Lean, and its final replay exited 0. The initial failed receipt is retained for history.
 - No stable self-modeling observer or matched baseline arms exist yet. World A uses one development target and exhaustive candidate search; it does not test a self-modeling benefit.
 - The protocol does not yet have a locked executable observer, generated split, or analysis code. It is frozen specification only.
 - Full-system saddle-node nondegeneracy, certified branch spectra, basin boundaries, hysteresis, global persistence above threshold, and broad parameter dependence remain open.
@@ -25,7 +25,7 @@
 
 `EXACT_ARITHMETIC_VERIFIED`: rational equilibrium elimination/checks; one-coefficient-set threshold polynomial and exact root intervals; finite-machine distances for the retained counterexample.
 
-`LEAN_KERNEL_CHECKED`: three default-target core declarations; no ODE-level formal theorem. The separate Mathlib source has not passed the kernel.
+`LEAN_KERNEL_CHECKED`: seven core and Mathlib declarations; no ODE-level formal theorem.
 
 `NUMERICALLY_REPRODUCED`: historical rounded Euler values, PowerShell 5.1 script, corrected test suite across six mode/platform combinations, and Windows/WSL2 numerical experiments.
 
@@ -35,6 +35,6 @@
 
 `COUNTEREXAMPLE`: the fixed finite operator is not nonexpansive under the fixed table distance.
 
-`OPEN`: compiling the optional Mathlib declarations; true self-modeling agent and budget-matched controls; confirmatory study; broader novelty review; physical interpretation.
+`OPEN`: true self-modeling agent and budget-matched controls; confirmatory study; broader novelty review; full-system bifurcation and persistence proofs; physical interpretation.
 
 The exact branch, commit, PR state, and final file manifest are supplied in the handoff message. No merge was performed.
