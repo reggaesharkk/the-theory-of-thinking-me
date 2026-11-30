@@ -34,4 +34,9 @@ The original script reports three PASS verdicts. Its first predicate checks term
 
 ## Flagship manuscript v0.1 — prepublication and DOI record
 
-The supplied prepublication PDF, source ZIP and checksum sidecar are preserved byte-for-byte in the private D: archive. Their hashes are recorded in the upload manifest and preserved gate report. The archival candidate was rebuilt separately from LaTeX; no equations or historical claims changed. Reserved version DOI: 10.5281/zenodo.24688720, record ID 24688720. The Zenodo deposit remains a draft, so the DOI is reserved but not publicly registered; the actual public release date is unset. Rights: All Rights Reserved.
+**Prepublication status snapshot as of 2026-11-30:** The supplied prepublication PDF, source ZIP and checksum sidecar are preserved byte-for-byte in the private D: archive. Their hashes are recorded in the upload manifest and preserved gate report. The archival candidate was rebuilt separately from LaTeX; no equations or historical claims changed. DOI 10.5281/zenodo.24688720 was reserved for record 24688720. The Zenodo deposit was still a draft at that verification time. Rights: All Rights Reserved.
+
+
+## Zenodo publication receipt — 2026-12-01
+
+Zenodo published v0.1 as Publication—Preprint under version DOI [10.5281/zenodo.24688720](https://doi.org/10.5281/zenodo.24688720), record 24688720: https://zenodo.org/records/24688720. The public record and DOI resolver were checked on 2026-12-01 and resolved to the same record. The ten-file upload is immutable. Its prepublication workflow wording is retained as part of that historical snapshot; the separate [publication receipt](ZENODO_PUBLICATION_RECEIPT.md) records the public state. The preprint remains non-peer-reviewed and All Rights Reserved.

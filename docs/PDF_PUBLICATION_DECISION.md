@@ -23,4 +23,9 @@ The manuscripts are presented as author-owned work based on the author’s autho
 
 ## Flagship preprint v0.1
 
-The reviewed manuscript is packaged with reserved DOI 10.5281/zenodo.24688720 for existing Zenodo draft 24688720. The DOI is not registered publicly until the draft is published. Resource type is Publication—Preprint; it is not peer reviewed. Public release date will be assigned at actual publication. Copyright © 2026 Prince Upadhyay. All Rights Reserved. No Creative Commons or open-source license is granted.
+**Prepublication review decision (2026-11-30):** The reviewed manuscript was packaged with DOI 10.5281/zenodo.24688720 for the existing Zenodo draft 24688720. At review time the DOI was not yet registered publicly. The resource type was Publication—Preprint; peer review was not claimed. Copyright © 2026 Prince Upadhyay. All Rights Reserved. No Creative Commons or open-source license is granted.
+
+
+## Publication outcome — 2026-12-01
+
+The v0.1 preprint was published in the existing Zenodo record 24688720. Its registered version-specific DOI is [10.5281/zenodo.24688720](https://doi.org/10.5281/zenodo.24688720), which resolves to https://zenodo.org/records/24688720. The preprint remains not peer reviewed. Copyright © 2026 Prince Upadhyay. All Rights Reserved. The DOI binding changes no mathematical content or historical claim. See the [publication receipt](ZENODO_PUBLICATION_RECEIPT.md).

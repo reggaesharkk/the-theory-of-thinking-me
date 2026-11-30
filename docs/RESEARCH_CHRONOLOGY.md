@@ -29,3 +29,8 @@ The three original PDFs are preserved byte-for-byte in original/ and published w
 ## 2026-11-30 — flagship preprint DOI reservation
 
 The Theory of Me v0.1 was rebuilt from reviewed LaTeX and bound to reserved version DOI 10.5281/zenodo.24688720 (Zenodo draft 24688720). The draft is not yet published; this is a work date, not the publication date. The preprint remains non-peer-reviewed. See manuscript/v0.1/ZENODO_METADATA.md.
+
+
+## 2026-12-01 — v0.1 preprint publication
+
+Zenodo published the existing record 24688720 under version DOI [10.5281/zenodo.24688720](https://doi.org/10.5281/zenodo.24688720). The resolver was verified against the public record at https://zenodo.org/records/24688720. This is a preprint and has not undergone external peer review. The ten-file deposit is immutable; the repository's dated [publication receipt](ZENODO_PUBLICATION_RECEIPT.md) records the publication outcome without rewriting the 2026-11-30 prepublication snapshot.

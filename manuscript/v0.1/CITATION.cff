@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this repository and preferred preprint; its DOI is reserved and the Zenodo draft is not yet published."
+message: "Cite this repository and preferred preprint; the version-specific DOI is publicly registered."
 title: "The Theory of Me"
 authors:
   - family-names: Upadhyay
@@ -16,4 +16,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-1170-4487"
   version: "0.1"
   doi: "10.5281/zenodo.24688720"
-  note: "Reserved version-specific DOI; Zenodo draft 24688720 is not yet publicly published. All Rights Reserved."
+  note: "Published 2026-12-01; preprint, not peer reviewed. All Rights Reserved."
