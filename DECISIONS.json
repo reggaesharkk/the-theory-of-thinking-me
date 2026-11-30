@@ -5,8 +5,9 @@
   "source_handling": {
     "preserve_original_bytes": true,
     "publish_raw_attachments": false,
-    "reason": "The user selected Phase II deliverables only for Drive. The manuscript has no confirmed public redistribution notice in the reviewed copy; transcripts contain local identifiers. Sanitized historical replay excerpts are separately labeled.",
-    "source_sha256_ledger": "evidence/source_hashes.json"
+    "reason": "The author authorized publication of three original manuscripts after privacy and third-party review, under All Rights Reserved. Raw PowerShell/Ubuntu execution scripts and transcripts contain private execution context and remain excluded; sanitized historical transcriptions are separately labeled.",
+    "source_sha256_ledger": "evidence/source_hashes.json",
+    "publish_authorized_original_manuscript_pdfs": true
   },
   "endogenous_model": {
     "equations": [
@@ -92,6 +93,36 @@
   "rights": {
     "new_license_grant": false,
     "other_ecosystem_repositories_modified": false,
-    "hash_receipts_are_authenticated_provenance": false
+    "hash_receipts_are_authenticated_provenance": false,
+    "manuscript_publication_cleared": true,
+    "manuscript_rights": "All Rights Reserved"
+  },
+  "foundational_manuscripts": {
+    "publication_status": "cleared after privacy and third-party review",
+    "rights": "All Rights Reserved; publication grants no open-source or Creative Commons license",
+    "original_bytes_preserved": true,
+    "metadata_dates_are_authenticated_publication_dates": false,
+    "sources": [
+      {
+        "path": "original/A_Recursive_Information_Consciousness_Cosmology.pdf",
+        "bytes": 430089,
+        "sha256": "2e90af3d67d54c3b6b6248f2f0db0fc4ca8bb0bf7f6444b0a7ec90952def4601",
+        "metadata_date": "2026-09-10"
+      },
+      {
+        "path": "original/Operationalizing_Self_Modeling_Organization.pdf",
+        "bytes": 80601,
+        "sha256": "d3427f3806c28cb680dd8da239dc9a6540c9b27d77108b193425d7944cfd159b",
+        "metadata_date": "2026-09-10"
+      },
+      {
+        "path": "original/Information_Becomes_the_Observer_Book_IV_v0_1.pdf",
+        "bytes": 167465,
+        "sha256": "19b87920f380736222b69739a1b0bc41bfe8f39c3be79172101408d4ce3fcca1",
+        "metadata_date": "2026-09-19"
+      }
+    ],
+    "display_derivative": "renderings/A_Recursive_Information_Consciousness_Cosmology_display_derivative.pdf",
+    "raw_execution_transcripts_published": false
   }
 }

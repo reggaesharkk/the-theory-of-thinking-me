@@ -4,7 +4,11 @@
 
 Prince Upadhyay · Independent research · [Research portfolio](https://github.com/reggaesharkk/Reggae-shark-universe-) · [ORCID](https://orcid.org/0009-0002-1170-4487)
 
-This repository develops testable mathematics motivated by the foundational manuscript *A Recursive Information-Consciousness Cosmology*. It does not establish a physical cosmology or demonstrate consciousness.
+This repository develops testable mathematics motivated by three author-owned foundational manuscripts: [A Recursive Information-Consciousness Cosmology](original/A_Recursive_Information_Consciousness_Cosmology.pdf), [Operationalizing Self-Modeling Organization](original/Operationalizing_Self_Modeling_Organization.pdf), and [Information Becomes the Observer, Book IV v0.1](original/Information_Becomes_the_Observer_Book_IV_v0_1.pdf). They are published with the author's authorization and **All Rights Reserved**. Publication grants no open-source or Creative Commons license. These manuscripts do not establish a physical cosmology or demonstrate consciousness.
+
+## Foundational manuscript integration
+
+The original PDF bytes are preserved in original/. A separately labeled [display derivative](renderings/A_Recursive_Information_Consciousness_Cosmology_display_derivative.pdf) corrects two documented rendering defects in the cosmology PDF; the original remains authoritative. All pages of all three manuscripts were reviewed. See [the review record](docs/FOUNDATIONAL_MANUSCRIPTS.md), [operational Ψ traceability](docs/PSI_REQUIREMENTS_TRACEABILITY.md), [Book IV crosswalk](docs/BOOK_IV_RESEARCH_CROSSWALK.md), and [Phase III prospective specification](docs/PHASE_III_RESEARCH_SPECIFICATION.md).
 
 ## Phase II-B findings
 
@@ -59,10 +63,10 @@ lake env lean TheoryOfMeMathlib.lean
 
 - `evidence/phase2b/` contains newly generated Phase II-B machine-readable results; older Phase II records remain separately dated.
 - `receipts/` records replay commands, test counts, environments, and formal build output. A receipt establishes the recorded byte digest and execution outcome; it is not a signature or authenticated provenance.
-- `original/README.md` explains the source boundary. The five supplied originals remain in the private archive and are omitted from public and Drive deliverables. Sanitized historical replay excerpts are identified as transcriptions, not byte-identical copies.
+- original/README.md explains the source boundary. Three author-authorized manuscript PDFs are published byte-for-byte; the four original scripts and execution transcripts remain private. Sanitized historical replay excerpts are identified as transcriptions, not byte-identical copies.
 - `MANIFEST_SHA256.txt` lists SHA-256 digests for all public repository files except that manifest file itself; it includes `PAYLOAD_MANIFEST_SHA256.txt`. The payload manifest excludes itself and seven inherited foundation files to avoid a circular hash. Neither manifest contains private originals.
 - `docs/RESEARCH_CHRONOLOGY.md` gives the verified phase order without inventing dates for the original manuscript or project phases.
 
 ## Research principles and rights
 
-Definitions and evidence classes are explicit. Numerical agreement is not a theorem. A mathematical fixed point is not evidence of physical universe generation. No new license grant, DOI, peer-review status, or external use is claimed. Existing third-party licenses and earlier express grants retain their original scope.
+Definitions and evidence classes are explicit. Numerical agreement is not a theorem. A mathematical fixed point is not evidence of physical universe generation. The three foundational manuscripts are All Rights Reserved; publication does not grant an open-source or Creative Commons license. No new license for the manuscripts, DOI, peer-review status, or external use is claimed. Existing third-party licenses and earlier express grants retain their original scope.

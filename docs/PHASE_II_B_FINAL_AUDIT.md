@@ -2,7 +2,7 @@
 
 **Recorded:** 30 November 2026 (Asia/Calcutta)  
 **Research workspace:** D:  
-**Publication status:** the two x86-64 Actions workflows passed on code commit `4bff440e557384b4ced6bbbd0e5c2915a1977831`. This audit and its manifests are a documentation-only follow-up whose exact-head CI result is tracked by the PR. The manuscript redistribution and complete-content gate remains unresolved, so the existing PR stays a draft.
+**Publication status:** privacy and third-party review cleared the three author-authorized foundational manuscripts; the original PDFs and a separately labeled cosmology display derivative are included. Both manifests are regenerated and verified. Exact-head x86-64 CI for this publication commit is the remaining automated gate; the PR remains a draft until it passes.
 
 ## Executive result
 
@@ -24,7 +24,7 @@ All five supplied originals were read, preserved byte-for-byte in the private lo
 
 The dated receipt is `receipts/source_hash_verification_2026-11-30.txt`. The public package contains only four sanitized historical script/transcript transcriptions, clearly labeled as derivatives. Account and device prompts were removed; the originals remain private. Historical outputs and later corrections are separately identified in the chronology and receipts.
 
-The 11-page manuscript PDF remains private. Its visual review found missing `Symbol` and `ArialUnicode` glyphs in equations and tables, and no explicit redistribution notice. The available rendering did not permit a complete content review, so neither the original PDF nor a derivative is included in the repository or Drive package. See `docs/PDF_PUBLICATION_DECISION.md`.
+After the Phase II source audit, three foundational manuscripts were added and reviewed in full: the 11-page cosmology manuscript, the three-page Operationalizing Ψ proposal, and the 13-page Book IV v0.1. Their original bytes are published under original/ with author authorization and All Rights Reserved. The cosmology original remains byte-for-byte unchanged; a separately labeled display derivative documents its two rendering repairs. Every page, equation, figure, and table was visually reviewed. The source PDF has a ZapfDingbats missing-glyph defect and a table-cell overflow; it does not reference ArialUnicode. The Ψ proposal and Book IV rendered legibly. See docs/FOUNDATIONAL_MANUSCRIPTS.md and docs/PDF_PUBLICATION_DECISION.md. The four raw execution scripts/transcripts remain private.
 
 ## Endogenous equilibrium and stability
 
@@ -85,6 +85,6 @@ The audit covers 20 repositories: 17 public external repositories, the target re
 
 ## Publication gates and open questions
 
-The existing draft PR and its history are retained. Both x86-64 Actions workflows passed on the research-code commit; this documentation-and-manifest follow-up requires its own exact-head check. The PR remains a draft because the foundational PDF is not cleared for redistribution or complete content review. If the current-head CI fails, correct it and rerun; do not treat a green workflow as proof of the mathematical analysis. The public package includes sanitized historical copies and new receipts, not raw attachments, private audit data, private repository material, or the PDF.
+The existing draft PR and its history are retained. Manuscript publication clearance and visual review are complete, and the complete and payload manifests have been regenerated and independently checked. Both x86-64 Actions workflows must pass on the exact publication head before merge readiness is reported. If exact-head CI fails, correct it and rerun; a green workflow is computational verification, not proof of the mathematical analysis. Public materials include the three author-authorized manuscript originals and the separately labeled cosmology display derivative, sanitized historical transcriptions, and research receipts. Unredacted execution transcripts and unrelated private research remain excluded.
 
 Open questions include the global basin boundary and persistence above threshold; whether the Schur/Perron sufficiency assumptions can be weakened; exact identifiability under richer adaptive query budgets; whether self-modeling adds value under matched computation and information budgets across multiple targets; and whether a later structured spectral-world study can pass both predictive and causal-reconstruction gates. A SharkByte implementation would require an independent trace-equivalence and resource-accounting result before any integration claim.

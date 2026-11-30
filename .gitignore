@@ -2,6 +2,9 @@ __pycache__/
 *.py[cod]
 .venv/
 .lake/
-# Raw source attachments are preserved locally; no license to redistribute was supplied.
+# Three original manuscripts are published with author authorization; All Rights Reserved, with no open-source or Creative Commons grant.
 original/*
 !original/README.md
+!original/A_Recursive_Information_Consciousness_Cosmology.pdf
+!original/Operationalizing_Self_Modeling_Organization.pdf
+!original/Information_Becomes_the_Observer_Book_IV_v0_1.pdf

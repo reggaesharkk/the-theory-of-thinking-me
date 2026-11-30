@@ -1,7 +1,7 @@
 [
   {
     "alias": "manuscript_pdf",
-    "original_name": "manuscript.pdf",
+    "original_name": "A_Recursive_Information_Consciousness_Cosmology (3).pdf",
     "bytes": 430089,
     "sha256": "2e90af3d67d54c3b6b6248f2f0db0fc4ca8bb0bf7f6444b0a7ec90952def4601"
   },
@@ -28,5 +28,17 @@
     "original_name": "windows_powershell_5_1_transcript.txt",
     "bytes": 6327,
     "sha256": "ebb1179315dbfb8d0e1923254584e7bf1f596540502d7b9d25cf543ea5963430"
+  },
+  {
+    "alias": "operationalizing_psi_pdf",
+    "original_name": "Operationalizing_Self_Modeling_Organization (1).pdf",
+    "bytes": 80601,
+    "sha256": "d3427f3806c28cb680dd8da239dc9a6540c9b27d77108b193425d7944cfd159b"
+  },
+  {
+    "alias": "book_iv_pdf",
+    "original_name": "Information_Becomes_the_Observer_Book_IV_v0_1.pdf",
+    "bytes": 167465,
+    "sha256": "19b87920f380736222b69739a1b0bc41bfe8f39c3be79172101408d4ce3fcca1"
   }
 ]

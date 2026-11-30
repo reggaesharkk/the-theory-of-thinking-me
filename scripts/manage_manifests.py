@@ -10,6 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FULL_MANIFEST = "MANIFEST_SHA256.txt"
 PAYLOAD_MANIFEST = "PAYLOAD_MANIFEST_SHA256.txt"
+PUBLISHED_ORIGINAL_PDFS = {
+    "original/A_Recursive_Information_Consciousness_Cosmology.pdf",
+    "original/Operationalizing_Self_Modeling_Organization.pdf",
+    "original/Information_Becomes_the_Observer_Book_IV_v0_1.pdf",
+}
 INHERITED_BASELINE_FILES = {
     ".gitignore",
     "CITATION.cff",
@@ -41,7 +46,7 @@ def public_repository_files() -> list[Path]:
                 continue
             if relative == FULL_MANIFEST:
                 continue
-            if parts and parts[0] == "original" and relative != "original/README.md":
+            if parts and parts[0] == "original" and relative not in ({"original/README.md"} | PUBLISHED_ORIGINAL_PDFS):
                 continue
             if parts and parts[0] in {"private_audit", "local_only", "work"}:
                 continue
