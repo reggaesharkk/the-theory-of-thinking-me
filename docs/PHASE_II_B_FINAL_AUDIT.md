@@ -2,7 +2,7 @@
 
 **Recorded:** 30 November 2026 (Asia/Calcutta)  
 **Research workspace:** D:  
-**Publication status:** complete for the audited source and evidence package; external CI and the manuscript publication gate remain open. The existing PR stays a draft until those gates are resolved.
+**Publication status:** the two x86-64 Actions workflows passed on code commit `4bff440e557384b4ced6bbbd0e5c2915a1977831`. This audit and its manifests are a documentation-only follow-up whose exact-head CI result is tracked by the PR. The manuscript redistribution and complete-content gate remains unresolved, so the existing PR stays a draft.
 
 ## Executive result
 
@@ -85,6 +85,6 @@ The audit covers 20 repositories: 17 public external repositories, the target re
 
 ## Publication gates and open questions
 
-The existing draft PR and its history are retained. It must remain a draft while the x86-64 workflow result is pending and the foundational PDF remains uncleared for redistribution and complete content review. If CI fails, correct it and rerun; do not treat a green workflow as proof of the mathematical analysis. The public package includes sanitized historical copies and new receipts, not raw attachments, private audit data, private repository material, or the PDF.
+The existing draft PR and its history are retained. Both x86-64 Actions workflows passed on the research-code commit; this documentation-and-manifest follow-up requires its own exact-head check. The PR remains a draft because the foundational PDF is not cleared for redistribution or complete content review. If the current-head CI fails, correct it and rerun; do not treat a green workflow as proof of the mathematical analysis. The public package includes sanitized historical copies and new receipts, not raw attachments, private audit data, private repository material, or the PDF.
 
 Open questions include the global basin boundary and persistence above threshold; whether the Schur/Perron sufficiency assumptions can be weakened; exact identifiability under richer adaptive query budgets; whether self-modeling adds value under matched computation and information budgets across multiple targets; and whether a later structured spectral-world study can pass both predictive and causal-reconstruction gates. A SharkByte implementation would require an independent trace-equivalence and resource-accounting result before any integration claim.
