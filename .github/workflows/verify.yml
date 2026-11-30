@@ -1,15 +1,77 @@
-name: Numerical replay
-on: [push, pull_request]
+name: Phase II-B research verification
+
+on: ["push", "pull_request"]
+
 permissions:
   contents: read
+
 jobs:
-  replay:
+  python-ubuntu-x86_64:
+    name: Python research checks on Ubuntu x86-64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: python model.py
-      - run: python -m unittest -v
-      - run: python -O -m unittest -v
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Confirm x86-64 runner
+        run: test "$(uname -m)" = "x86_64"
+      - name: Install pinned research dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Check test inventory and Lean source boundaries
+        run: |
+          python scripts/check_test_inventory.py
+          python scripts/check_lean_source.py
+      - name: Foundation suite, ordinary Python
+        run: python -m unittest -v test_model
+      - name: Research suites, ordinary Python
+        run: python -m unittest discover -s tests -v
+      - name: Foundation suite, optimized Python
+        run: python -O -m unittest -v test_model
+      - name: Research suites, optimized Python
+        run: python -O -m unittest discover -s tests -v
+      - name: Foundation suite, stripped-docstring Python
+        run: python -OO -m unittest -v test_model
+      - name: Research suites, stripped-docstring Python
+        run: python -OO -m unittest discover -s tests -v
+      - name: Historical replay behavior
+        run: |
+          python experiments/replay_historical.py > "$RUNNER_TEMP/historical-normal.json"
+          python -O experiments/replay_historical.py > "$RUNNER_TEMP/historical-O.json"
+          python -OO experiments/replay_historical.py > "$RUNNER_TEMP/historical-OO.json"
+      - name: Exact and finite-family research checks
+        run: |
+          export THEORY_OF_ME_PHASE2B_OUTPUT_DIR="$RUNNER_TEMP/phase2b-exact"
+          export THEORY_OF_ME_EVIDENCE_DIR="$RUNNER_TEMP/phase2b-full-run"
+          python experiments/exact_checks.py
+          python experiments/threshold_analysis.py > "$RUNNER_TEMP/threshold-analysis.json"
+          python experiments/check_reconstruction_counterexample.py > "$RUNNER_TEMP/counterexample.json"
+          python experiments/finite_family_bounds.py > "$RUNNER_TEMP/finite-family-bounds.json"
+          python experiments/self_model_development.py > "$RUNNER_TEMP/self-model-development.json"
+          python experiments/run_research.py > "$RUNNER_TEMP/full-research-run.json"
+      - name: Verify manifests
+        run: python scripts/manage_manifests.py --check
+
+  lean-ubuntu-x86_64:
+    name: Lean core and Mathlib on Ubuntu x86-64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Build both Lean targets and print axiom dependencies
+        working-directory: lean
+        run: |
+          lake build TheoryOfMe
+          lake build TheoryOfMeMathlib
+          lake env lean TheoryOfMe.lean
+          lake env lean TheoryOfMeMathlib.lean
+

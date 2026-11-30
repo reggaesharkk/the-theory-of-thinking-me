@@ -1,6 +1,8 @@
 # Original source provenance ledger
 
-All five user supplied attachments were read in full. Byte copies are retained in `original/` in the private working tree. That directory is excluded from commits: the transcripts contain machine and account identifiers, and no redistribution license was supplied. `evidence/source_hashes.json` records neutral names, byte lengths, and SHA-256 digests without local paths.
+> **Phase II-B source-handling update (30 November 2026):** the five original files were independently rehashed from their source locations with Windows PowerShell `Get-FileHash` and Python `hashlib.sha256`. Python also compared each source byte-for-byte with its private archive copy. All five lengths and digests match the ledger; see `receipts/source_hash_verification_2026-11-30.txt`. The raw files remain outside the public repository and Drive package. Four sanitized historical script/transcript transcriptions are under `evidence/historical_sanitized/`; they are explicitly not byte-identical originals. The PDF was not cleared for publication because its rendered pages contain missing mathematical glyphs and no explicit redistribution notice was found; see `PDF_PUBLICATION_DECISION.md`.
+
+All five user-supplied attachments were read in full. Private byte copies are retained in a local archive outside the public repository. The public `original/` directory contains only an explanatory README; the raw files are not committed because transcripts contain machine/account identifiers and no redistribution license was supplied. `evidence/source_hashes.json` records neutral aliases, byte lengths, and SHA-256 digests without local paths.
 
 The source path and its preserved copy were hashed independently with Windows `Get-FileHash -Algorithm SHA256` and Python 3.12.10 `hashlib.sha256`; the hashes and byte lengths agree for every file. See `receipts/source_hash_verification_2026-11-29.txt`. The three existing PDF/PowerShell digests in the baseline repository's `docs/PROVENANCE.md` match; that baseline did not list the two Ubuntu files, which are hashed here. The source bytes were not edited. Derived replays and analysis live outside `original/`.
 
@@ -16,7 +18,7 @@ The source path and its preserved copy were hashed independently with Windows `G
 
 - **Manuscript creation date:** unknown. PDF metadata has a creation timestamp of 2026-09-10 15:10:54 India Standard Time; that is a metadata timestamp, not verified authoring history.
 - **Original execution date:** 2026-11-29 is shown in the Ubuntu receipt name and transcript context. The exact Windows execution time is not established by the supplied record.
-- **Current verification date:** 2026-11-29 (India time).
+- **Phase II verification date:** 2026-11-29 (India time). **Phase II-B source-hash recheck:** 2026-11-30 (India time).
 - **Public repository publication:** GitHub repository metadata reports creation at 2026-11-29 13:23:10 UTC (18:53:10 India time). The Foundation baseline commit is `e3fa182555c06ddcb9e15bd995e6b4735e34ece7`, committed at 13:27:14 UTC.
 - **Archival DOI:** no DOI was found in the inspected repository metadata or focused exact-title search. This search result is not evidence that no DOI exists.
 

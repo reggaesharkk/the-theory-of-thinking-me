@@ -1,0 +1,100 @@
+ℹ [2/3] Replayed TheoryOfMe
+info: TheoryOfMe.lean:24:0: 'nominal_polynomial_at_zero_negative' does not depend on any axioms
+info: TheoryOfMe.lean:25:0: 'nominal_polynomial_at_one_positive' does not depend on any axioms
+info: TheoryOfMe.lean:26:0: 'distributive_four_term_identity' depends on axioms: [propext]
+Build completed successfully (3 jobs).
+⚠ [1270/1271] Built TheoryOfMeMathlib (113s)
+warning: TheoryOfMeMathlib.lean:199:70: This simp argument is unused:
+  hneq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: TheoryOfMeMathlib.lean:205:0: '_private.TheoryOfMeMathlib.0.nominal_polynomial_at_zero_negative_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:206:0: '_private.TheoryOfMeMathlib.0.nominal_polynomial_at_one_positive_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:207:0: '_private.TheoryOfMeMathlib.0.nominal_equilibrium_elimination_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:208:0: '_private.TheoryOfMeMathlib.0.quadratic_has_at_most_one_nonnegative_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:209:0: '_private.TheoryOfMeMathlib.0.schur_scalar_slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoryOfMeMathlib.lean:210:0: '_private.TheoryOfMeMathlib.0.fast_block_principal_minors_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:211:0: '_private.TheoryOfMeMathlib.0.reconstruction_observation_preserving' does not depend on any axioms
+info: TheoryOfMeMathlib.lean:212:0: '_private.TheoryOfMeMathlib.0.reconstruction_idempotent_of_consistent' does not depend on any axioms
+info: TheoryOfMeMathlib.lean:213:0: '_private.TheoryOfMeMathlib.0.metric_two_target_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoryOfMeMathlib.lean:214:0: '_private.TheoryOfMeMathlib.0.indistinguishable_reconstruction_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:215:0: '_private.TheoryOfMeMathlib.0.endogenous_R_lower_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoryOfMeMathlib.lean:216:0: '_private.TheoryOfMeMathlib.0.endogenous_R_upper_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoryOfMeMathlib.lean:217:0: '_private.TheoryOfMeMathlib.0.endogenous_Psi_lower_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:218:0: '_private.TheoryOfMeMathlib.0.endogenous_Psi_upper_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:219:0: '_private.TheoryOfMeMathlib.0.endogenous_Gamma_lower_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:220:0: '_private.TheoryOfMeMathlib.0.endogenous_Gamma_upper_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TheoryOfMeMathlib.lean:221:0: '_private.TheoryOfMeMathlib.0.endogenous_T_lower_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoryOfMeMathlib.lean:222:0: '_private.TheoryOfMeMathlib.0.endogenous_T_upper_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1271 jobs).
+'nominal_polynomial_at_zero_negative' does not depend on any axioms
+'nominal_polynomial_at_one_positive' does not depend on any axioms
+'distributive_four_term_identity' depends on axioms: [propext]
+TheoryOfMeMathlib.lean:199:70: warning: This simp argument is unused:
+  hneq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.TheoryOfMeMathlib.0.nominal_polynomial_at_zero_negative_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.nominal_polynomial_at_one_positive_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.nominal_equilibrium_elimination_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.quadratic_has_at_most_one_nonnegative_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.schur_scalar_slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TheoryOfMeMathlib.0.fast_block_principal_minors_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.reconstruction_observation_preserving' does not depend on any axioms
+'_private.TheoryOfMeMathlib.0.reconstruction_idempotent_of_consistent' does not depend on any axioms
+'_private.TheoryOfMeMathlib.0.metric_two_target_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TheoryOfMeMathlib.0.indistinguishable_reconstruction_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_R_lower_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_R_upper_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_Psi_lower_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_Psi_upper_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_Gamma_lower_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_Gamma_upper_face_inward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_T_lower_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TheoryOfMeMathlib.0.endogenous_T_upper_face_inward' depends on axioms: [propext, Classical.choice, Quot.sound]

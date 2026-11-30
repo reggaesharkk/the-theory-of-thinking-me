@@ -1,0 +1,7 @@
+Phase II-B Lean failed attempt — 2026-11-30
+
+Status: superseded by the successful final build in phase2b_lean_build_2026-11-30.txt.
+
+The first Phase II-B Mathlib build did not elaborate several newly added vector-field boundary-face proofs. The diagnostics included unsolved goals in upper-face simplification and in the technology upper-face cancellation. Because the failed theorem declarations were incomplete, Lean's failure output included `sorryAx` in the temporary failed build state. The source did not add a `sorry` or custom axiom. The proof terms were corrected, and both targets were subsequently rebuilt successfully with all axiom output recorded in the successful receipt.
+
+This receipt is a summary of the failed attempt, not a verbatim compiler transcript; no complete failure transcript was preserved. It is kept to distinguish that development failure from the final successful verification.

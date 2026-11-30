@@ -1,23 +1,62 @@
-# Artificial World A: finite Mealy environment
+# Artificial World A: finite Moore-machine environment
 
-## Fixed generator
+## Fixed generator and hypothesis family
 
-World A is a deterministic three-state, two-action Mealy machine. State set is `{0,1,2}`, action set `{0,1}`, output set `{0,1}`, reset state `0`, and the output is emitted at reset and after every action. Its transition rows are `((1,2),(2,0),(0,1))` and state outputs are `(0,1,1)`. The generator and seeded noise procedure are in `artificial_world/machine.py`.
+World A is a deterministic three-state, two-action Moore machine. Its state set is
+({0,1,2}), actions and outputs are binary, reset state is 0, and the output belongs to
+the current state. A reset emits the reset state's output; each action then emits the new
+state's output. Transition rows are (((1,2),(2,0),(0,1))), with state outputs ((0,1,1)).
+The implementation is `artificial_world/machine.py`.
 
-The exhaustive hypothesis family contains every three-state, two-action transition table, binary state-output table, and canonical reset state: `3^6 × 2^3 = 5832` candidates. A query is a finite action string applied after reset. This is CPU bounded, deterministic, auditable, and finite. It is a useful identifiability test bed; it is not a model of cognition.
+The exhaustive family has (3^6 2^3=5,832) **labeled tables**: each of six transition
+entries chooses one of three destinations and each of three state outputs is binary.
+Reset label 0 is fixed. The number 5,832 is not a count of isomorphism classes. Quotienting
+by state renaming is used only inside the rooted table metric.
 
-## Observable quantities
+## Observations and metrics
 
-- `Rᴡ = 1 − Dtable(U,C_B(U))`: reconstruction score under the explicitly declared table distance, minimized over state renaming while preserving reset state.
-- `Γᴡ = 1 − log₂(H_B)/log₂(H_0)`: normalized reduction in log candidate count under a declared uniform prior, where `H_0=5832` and `H_B` is the consistent-candidate count. It is a finite-hypothesis information proxy, not general mutual information.
-- `Ψᴡ`: held-out accuracy of an observer's predictions of its own policy/probe process, measured independently from world reconstruction. The code has a small scoring function, but the present replay uses a fixed illustrative prediction sequence; no adaptive self-modeling observer has been implemented.
+- A reset query is a finite action string. The initial output is observed again on every
+  reset, including for the empty string. Output-symbol and reset costs are recorded.
+- `R_w` is fidelity (1-D_{mathrm{rooted}}(U,C_B(U))) under the rooted v2 table
+  pseudometric; it is not held-out prediction accuracy.
+- (Gamma_w) is normalized log candidate-count reduction under a declared uniform prior
+  over the 5,832 labeled tables. It is a finite-family information proxy, not general
+  mutual information.
+- Held-out output accuracy is recorded on an explicit action-string set. Agreement on that
+  set does not prove hidden-state or causal equivalence.
+- The self-process score is separate from world reconstruction. The Phase II-B observer
+  prototype predicts its own memory-buffer update and is scored on that internal prediction;
+  this is a development measure, not a measure of cognition or awareness.
 
-`FiniteStateObserver` is a bounded non-self-modeling baseline: it stores reset queries and outputs, filters candidates, returns the first consistent proposal, and makes majority predictions with per-step confidence over the searched hypotheses. It tracks query, transition, and candidate-evaluation budgets; if a scan is truncated, its confidence is explicitly conditional on that scanned prefix. It does not choose experiments adaptively or model its own policy. The separate `Ψᴡ` scorer is not used to select candidates. A self-modeling observer and evidence that self-modeling improves reconstruction remain open gates.
+The old v1 distance minimized Hamming disagreement over every state permutation and then
+counted a reset-mismatch penalty. The corrected v2 distance minimizes output/transition
+mismatches only over permutations mapping one reset state to the other, with denominator
+(3n). V2 is a metric after quotienting by rooted isomorphism and a pseudometric on labeled
+tables. Both definitions and both counterexample replays are in
+`evidence/phase2b/operator_counterexample_v2.json`.
 
-## Observation, intervention, budgets, and limits
+## Observer and resource accounting
 
-The current primary observation channel is exact, deterministic outputs. Noise can be injected by a seeded 32-bit LCG that flips outputs at a specified probability; the seed and rate are explicit. Current queries reset to state 0 and vary action strings. `MealyMachine.run` also supports specifying a start state, which can be used as a future controlled intervention, but the baseline replay does not use this capability.
+`FiniteStateObserver` is an exhaustive, non-self-modeling baseline. The Phase II-B
+development observer adds a bounded observation buffer, predicts its own next memory
+transition, and uses the predicted effect of eviction in query scoring. Its policy is
+compared with an active-identification ablation and a sham forecast on a development-only
+replay. The prediction is independently replay-checked against the recorded internal state.
+No confirmatory comparison has run, and there is no claim that this prototype improves
+world reconstruction.
 
-The stored budget curve varies the number of reset action sequences and searches all 5832 candidate machines each time. It reports candidate evaluations, not wall-clock normalized resource usage. Held-out behavior is evaluated on longer action strings. These tests show that, for this one target, multiple hypotheses fit early observations; from 15 queries the best canonical proposals in the run have zero reported table distance and held-out behavior error. This single-target result is exploratory and not a population estimate.
+Every replay records reset probes, actual world output symbols, action transitions,
+candidate tables scanned, candidate-query trace simulations, self-model policy probes,
+buffer writes/evictions, and held-out scoring calls. Hidden target outputs are supplied only
+for the declared acquisition queries; internal simulation uses the current hypothesis set.
+The finite-family lower bounds and observation-class counts are in
+`evidence/phase2b/finite_family_bounds.json`.
 
-Two machines that differ only on unreachable states are observationally equivalent from the reset state while having positive full-table distance. The project preserves this negative control and does not call its unseen rules identified. For such cases, the correct target is the observation-equivalence class unless controlled state-reset interventions make the hidden states reachable.
+## Limits
+
+World A is an identifiability test bed, not a model of cognition. Direct start-state override
+is an intervention distinct from reset-only observation. Machines differing only on
+unreachable states can have identical reset transcripts and positive rooted table distance;
+the correct target is then the observation-equivalence class. The exact finite-family
+obstruction theorem and measured minimax radii are in
+`docs/RECONSTRUCTION_OBSTRUCTION_THEOREM.md`.

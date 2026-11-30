@@ -1,5 +1,7 @@
 # Phase II final audit
 
+> **Historical snapshot:** this file records the state before Phase II-B. Its Mealy terminology, seven-declaration Lean count, numerical-only branch status, and v0.1 protocol status are not the current findings. See `PHASE_II_B_FINAL_AUDIT.md` for the corrected and newly verified record. This historical audit remains in place to preserve the earlier evidence trail.
+
 ## Completed evidence
 
 - **Originals:** five attachments preserved byte-for-byte locally. SHA-256 digests were independently computed on source and copy by Windows PowerShell and Python; see the provenance ledger and receipt. Raw attachments and account/device names are not committed.

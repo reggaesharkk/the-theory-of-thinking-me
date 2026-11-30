@@ -22,4 +22,14 @@ For the supplied coefficients and `Tmax=1`, exact rational elimination produces 
 
 Both endpoint limits of `k(T)` diverge, so an interior minimum exists. The exact stationary-root count on `(0,1)` is one; the physical-branch derivative signs at the isolating interval endpoints are negative then positive, associating that root with the unique minimum. Thus there are no positive equilibria below threshold, one fold equilibrium at threshold, and two positive equilibria above threshold for this coefficient set. The always-present extinction equilibrium is counted separately.
 
-These exact algebraic statements do not certify the sampled branch eigenvalues, basin sizes, global persistence above threshold, hysteresis under dynamic sweeps, or universal threshold dependence on all parameters.
+The branch stability signs and the nondegenerate fold are closed in
+`BIFURCATION_AND_STABILITY_AUDIT.md`: the 3D block is Hurwitz at every positive
+equilibrium, and the full 4D spectral abscissa has the sign of (-k'(T)). Hence the lower
+branch has a positive dominant real eigenvalue and the upper branch is Hurwitz. The fold
+has a simple zero eigenvalue, negative remaining real parts, nonzero parameter
+transversality, and nonzero quadratic coefficient, certified for the nominal rational
+coefficients by exact interval arithmetic.
+
+These results do not locate global basin boundaries, prove global persistence above
+threshold, classify every periodic orbit, establish hysteresis under dynamic sweeps, or
+give a universal threshold formula for every coefficient set.

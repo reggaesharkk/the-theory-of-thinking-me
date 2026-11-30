@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +13,7 @@ import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from experiments.exact_interval import Interval, Jet2  # noqa: E402
 from src.endogenous import EndogenousParameters, jacobian as jac4
 from src.model import Parameters, equilibrium
 
@@ -28,6 +31,9 @@ def build_exact_objects():
     ).as_numer_denom()[0])
     stationary = sp.factor(sp.resultant(P, log_derivative_num, R) / T**3)
     stationary_poly = sp.Poly(sp.together(stationary).as_numer_denom()[0], T)
+    # Store the primitive integer polynomial in both code and certificate so
+    # human-readable and machine-readable enclosures use the same eliminant.
+    stationary_poly = stationary_poly.primitive()[1]
     equilibrium_constraint = sp.factor(sp.resultant(
         P, K * c * R**2 * (1 - T) - T * (c * R + d), R
     ))
@@ -35,6 +41,87 @@ def build_exact_objects():
     threshold_factors = [sp.Poly(poly, K) for poly, multiplicity in sp.factor_list(threshold_resultant)[1]]
     return (T, R, K, a, b, c, d, e, f, g, P, stationary_poly,
             equilibrium_constraint, threshold_factors)
+
+
+def fold_non_degeneracy_interval(tlo: sp.Rational, thi: sp.Rational) -> dict[str, object]:
+    """Enclose k'' and the reduced saddle-node coefficients by rational intervals."""
+    Tlo = Fraction(int(tlo.p), int(tlo.q))
+    Thi = Fraction(int(thi.p), int(thi.q))
+    t_interval = Interval(Tlo, Thi)
+    a, b, c, d, e, f, g = map(Fraction, ("6/5", "7/20", "1", "3/10", "11/20", "1/4", "9/20"))
+
+    def coefficients(t):
+        return (
+            c * (g * b + a * t * (e + f * t)),
+            g * b * d - a * t * (c * (e + f * t) - d * f * t),
+            -a * f * t**2 * d,
+        )
+
+    A, B, C = coefficients(t_interval)
+    discriminant = B**2 - 4 * A * C
+    if discriminant.lo <= 0 or A.lo <= 0:
+        raise RuntimeError("the positive quadratic-root interval is not separated")
+    R_interval = (-B + discriminant.sqrt()) / (2 * A)
+    if R_interval.lo <= 0:
+        raise RuntimeError("the physical root interval is not strictly positive")
+
+    T = Jet2.variable(t_interval, 0)
+    R = Jet2.variable(R_interval, 1)
+    AJ, BJ, CJ = coefficients(T)
+    P = AJ * R**2 + BJ * R + CJ
+    if P.grad[1].lo <= 0:
+        raise RuntimeError("P_R is not separated from zero on the critical rectangle")
+    Rprime = -P.grad[0] / P.grad[1]
+    Rsecond = -(
+        P.hess[0][0]
+        + 2 * P.hess[0][1] * Rprime
+        + P.hess[1][1] * Rprime**2
+    ) / P.grad[1]
+
+    K = T * (c * R + d) / (c * R**2 * (1 - T))
+    Ksecond = (
+        K.hess[0][0]
+        + 2 * K.hess[0][1] * Rprime
+        + K.hess[1][1] * Rprime**2
+        + K.grad[1] * Rsecond
+    )
+    psi = c * R / (c * R + d)
+    q = R * psi * (1 - T)
+    beta = Fraction(7, 20)
+    parameter_coefficient = beta * q.value
+    quadratic_coefficient = -beta * q.value * Ksecond
+
+    # Coarse, human-readable rational brackets are accepted only when the
+    # independently propagated exact intervals fit strictly inside them.
+    brackets = {
+        "R": Interval(Fraction(39153703905, 10**11), Fraction(39153703906, 10**11)),
+        "k_second_derivative": Interval(Fraction(432843, 10**4), Fraction(432844, 10**4)),
+        "parameter_coefficient": Interval(Fraction(59, 1000), Fraction(64, 1000)),
+        "quadratic_coefficient": Interval(Fraction(-14, 5), Fraction(-5, 2)),
+    }
+    calculated = {
+        "R": R_interval,
+        "k_second_derivative": Ksecond,
+        "parameter_coefficient": parameter_coefficient,
+        "quadratic_coefficient": quadratic_coefficient,
+    }
+    for name, enclosure in brackets.items():
+        actual = calculated[name]
+        if not (enclosure.lo < actual.lo <= actual.hi < enclosure.hi):
+            raise RuntimeError(f"exact interval does not fit the claimed {name} bracket: {actual}")
+    if Ksecond.lo <= 0 or parameter_coefficient.lo <= 0 or quadratic_coefficient.hi >= 0:
+        raise RuntimeError("fold transversality or quadratic nondegeneracy sign failed")
+    return {
+        "method": "Exact rational interval arithmetic with square-root bounds at scale 10^24 and second-order automatic differentiation.",
+        "T_interval": [str(Tlo), str(Thi)],
+        "R_interval": brackets["R"].as_pair(),
+        "k_second_derivative_interval": brackets["k_second_derivative"].as_pair(),
+        "reduced_parameter_derivative_beta_q_interval": brackets["parameter_coefficient"].as_pair(),
+        "reduced_quadratic_coefficient_minus_beta_q_kpp_interval": brackets["quadratic_coefficient"].as_pair(),
+        "k_second_derivative_positive": True,
+        "parameter_transversality_positive": True,
+        "reduced_quadratic_coefficient_nonzero": True,
+    }
 
 
 def exact_threshold_certificate():
@@ -107,6 +194,7 @@ def exact_threshold_certificate():
         "kcrit_endpoint_signs": list(map(int, k_signs)),
         "alpha_crit_interval_beta_0_35": [str(klo * beta), str(khi * beta)],
         "alpha_crit_interval_decimal": [str(sp.N(klo * beta, 15)), str(sp.N(khi * beta, 15))],
+        "fold_non_degeneracy": fold_non_degeneracy_interval(tlo, thi),
         "P_R_T": str(P),
     }
 
@@ -178,9 +266,16 @@ def main():
         "notes": [
             "The threshold polynomial interval is exact-rational/Sturm isolated; branch eigenvalues are floating-point diagnostics.",
             "The extinction equilibrium exists and is locally stable for every positive alpha and beta.",
-            "The k=1.5 lower branch is a saddle and the upper branch is locally stable in this sampled model.",
+            "At k=1.5 the lower branch has a positive dominant eigenvalue and the upper branch is Hurwitz by the analytic Schur criterion; sampled eigenvalues remain diagnostics.",
         ],
     }
+    output_dir = Path(os.environ.get(
+        "THEORY_OF_ME_PHASE2B_OUTPUT_DIR",
+        Path(__file__).resolve().parents[1] / "evidence" / "phase2b",
+    ))
+    output = output_dir / "threshold_analysis.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
 

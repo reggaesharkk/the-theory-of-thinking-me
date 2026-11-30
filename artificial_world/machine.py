@@ -1,15 +1,16 @@
-"""Three-state, two-action deterministic Mealy environment."""
+"""Three-state, two-action deterministic Moore-machine environment."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import product, permutations
+from fractions import Fraction
 from math import log2
 from typing import Iterable, Sequence
 
 
 @dataclass(frozen=True)
-class MealyMachine:
+class MooreMachine:
     transitions: tuple[tuple[int, int], ...]
     outputs: tuple[int, ...]
     initial_state: int = 0
@@ -67,16 +68,21 @@ class MealyMachine:
         return frozenset(reached)
 
 
+# Compatibility alias for the Phase II v0.1 label. Outputs are attached to
+# states, including the initial observation, so the machine is Moore, not Mealy.
+MealyMachine = MooreMachine
+
+
 # Fixed before any reconstruction analysis. It is a small, fully auditable target.
-WORLD_A = MealyMachine(
+WORLD_A = MooreMachine(
     transitions=((1, 2), (2, 0), (0, 1)),
     outputs=(0, 1, 1),
     initial_state=0,
 )
 
 # Same reachable behavior as the variant below, despite a different unreachable rule.
-UNREACHABLE_CONTROL_A = MealyMachine(((0, 0), (1, 1), (2, 2)), (0, 0, 1), 0)
-UNREACHABLE_CONTROL_B = MealyMachine(((0, 0), (1, 1), (0, 1)), (0, 0, 1), 0)
+UNREACHABLE_CONTROL_A = MooreMachine(((0, 0), (1, 1), (2, 2)), (0, 0, 1), 0)
+UNREACHABLE_CONTROL_B = MooreMachine(((0, 0), (1, 1), (0, 1)), (0, 0, 1), 0)
 
 
 def query_set(max_length: int) -> tuple[tuple[int, ...], ...]:
@@ -85,21 +91,21 @@ def query_set(max_length: int) -> tuple[tuple[int, ...], ...]:
     return tuple(seq for n in range(max_length + 1) for seq in product((0, 1), repeat=n))
 
 
-def all_three_state_candidates() -> Iterable[MealyMachine]:
+def all_three_state_candidates() -> Iterable[MooreMachine]:
     """Exhaustive canonical-label hypothesis class; reset state is label 0."""
     n = 3
     for flat_transitions in product(range(n), repeat=n * 2):
         transitions = tuple((flat_transitions[2 * i], flat_transitions[2 * i + 1]) for i in range(n))
         for outputs in product((0, 1), repeat=n):
-            yield MealyMachine(transitions, tuple(outputs), 0)
+            yield MooreMachine(transitions, tuple(outputs), 0)
 
 
-def causal_distance(left: MealyMachine, right: MealyMachine) -> float:
-    """Predeclared normalized rule-table distance, minimized over state renaming."""
+def table_distance_v1(left: MooreMachine, right: MooreMachine) -> Fraction:
+    """Historical v1 distance: all permutations plus a reset-mismatch penalty."""
     if left.n_states != right.n_states:
         raise ValueError("distance currently requires equal state counts")
     n = left.n_states
-    best = 1.0
+    best = n * 3 + 1
     denominator = n * 3 + 1  # output labels + two transition entries per state + initial label
     for perm in permutations(range(n)):
         # perm maps a left-state index to the corresponding right-state index.
@@ -110,11 +116,35 @@ def causal_distance(left: MealyMachine, right: MealyMachine) -> float:
             for action in (0, 1)
         )
         errors += perm[left.initial_state] != right.initial_state
-        best = min(best, errors / denominator)
-    return best
+        best = min(best, errors)
+    return Fraction(best, denominator)
 
 
-def behavior_distance(left: MealyMachine, right: MealyMachine, sequences: Sequence[Sequence[int]]) -> float:
+def table_distance_v2(left: MooreMachine, right: MooreMachine) -> Fraction:
+    """Rooted v2 table distance, quotienting only by reset-preserving relabelings.
+
+    The reset state is part of the observation convention, not a rule-table
+    entry. It must map to the other machine's reset state and is not counted as
+    a possible mismatch. The denominator is the 3n output/transition entries.
+    """
+    if left.n_states != right.n_states:
+        raise ValueError("distance currently requires equal state counts")
+    n = left.n_states
+    best = n * 3
+    for perm in permutations(range(n)):
+        if perm[left.initial_state] != right.initial_state:
+            continue
+        errors = sum(left.outputs[i] != right.outputs[perm[i]] for i in range(n))
+        errors += sum(
+            perm[left.transitions[i][action]] != right.transitions[perm[i]][action]
+            for i in range(n)
+            for action in (0, 1)
+        )
+        best = min(best, errors)
+    return Fraction(best, n * 3)
+
+
+def behavior_distance(left: MooreMachine, right: MooreMachine, sequences: Sequence[Sequence[int]]) -> float:
     """Empirical predictive distance on a fixed evaluation set, not a proof of equivalence."""
     if not sequences:
         raise ValueError("evaluation sequence set must be nonempty")
@@ -127,11 +157,11 @@ def behavior_distance(left: MealyMachine, right: MealyMachine, sequences: Sequen
 
 
 def consistent_candidates(
-    target: MealyMachine,
+    target: MooreMachine,
     observations: Sequence[tuple[tuple[int, ...], tuple[int, ...]]],
     *,
     max_candidates: int | None = None,
-) -> tuple[MealyMachine, ...]:
+) -> tuple[MooreMachine, ...]:
     """Return all hypotheses that reproduce the recorded reset experiments."""
     matches = []
     for count, candidate in enumerate(all_three_state_candidates(), start=1):
@@ -143,11 +173,11 @@ def consistent_candidates(
 
 
 def reconstruct(
-    target: MealyMachine,
+    target: MooreMachine,
     actions_to_query: Sequence[Sequence[int]],
     *,
     max_candidates: int | None = None,
-) -> tuple[MealyMachine, int, int]:
+) -> tuple[MooreMachine, int, int]:
     """Query a world, exhaustively filter candidates, and return a canonical proposal."""
     observations = tuple((tuple(actions), target.run(actions)) for actions in actions_to_query)
     candidates = consistent_candidates(target, observations, max_candidates=max_candidates)
@@ -174,7 +204,7 @@ class FiniteStateObserver:
         self.observations: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
         self.hypotheses = tuple(all_three_state_candidates())
 
-    def observe(self, world: MealyMachine, actions: Sequence[int]) -> tuple[int, ...]:
+    def observe(self, world: MooreMachine, actions: Sequence[int]) -> tuple[int, ...]:
         """Query a reset action string, record its output trace, then filter hypotheses."""
         actions = tuple(actions)
         if self.query_count >= self.max_queries:
@@ -215,7 +245,7 @@ class FiniteStateObserver:
             confidence.append(max(ones, zeros) / len(traces))
         return tuple(prediction), tuple(confidence)
 
-    def propose(self) -> MealyMachine:
+    def propose(self) -> MooreMachine:
         """Return the lexicographically first current candidate reconstruction."""
         if not self.hypotheses:
             raise RuntimeError("observer has no consistent candidate")

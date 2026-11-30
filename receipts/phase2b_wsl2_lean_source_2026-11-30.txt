@@ -1,0 +1,1 @@
+checked 2 Lean files: no placeholder or custom axiom declarations

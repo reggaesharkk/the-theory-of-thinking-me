@@ -1,0 +1,13 @@
+Phase II-B source-hash and archive-byte check
+Date: 2026-11-30 (Asia/Calcutta)
+Windows SHA-256: Get-FileHash -Algorithm SHA256
+Independent implementation: Python hashlib.sha256
+Archive check: Python compared each original byte stream with its private archive copy.
+
+alias=manuscript_pdf bytes=430089 sha256=2e90af3d67d54c3b6b6248f2f0db0fc4ca8bb0bf7f6444b0a7ec90952def4601 source_copy_equal=true
+alias=ubuntu_setup_and_script bytes=3301 sha256=f0ae0583fc7ffd6d499e38d85acbd454a8a3f947defb2bc19ce2b0fa6b638cf1 source_copy_equal=true
+alias=ubuntu_execution_transcript bytes=4915 sha256=a6945aebdeaa02de97cc8f00c7711221ecf267b728ec754b7731bd74825b865a source_copy_equal=true
+alias=powershell_math_script bytes=4140 sha256=6ae25f4f288445f0cdb307f0a6bb7fbef92fd04b35e2c4354d654b0c93370423 source_copy_equal=true
+alias=powershell_5_1_transcript bytes=6327 sha256=ebb1179315dbfb8d0e1923254584e7bf1f596540502d7b9d25cf543ea5963430 source_copy_equal=true
+
+Result: both hash implementations agree with the recorded ledger for all five files; Python byte comparison confirms source/archive equality. No source or archive bytes were modified.

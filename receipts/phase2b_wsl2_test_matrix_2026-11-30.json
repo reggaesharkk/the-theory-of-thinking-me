@@ -1,0 +1,123 @@
+{
+  "all_passed": true,
+  "architecture": "aarch64",
+  "checks": [
+    {
+      "exit_code": 0,
+      "log": "phase2b_wsl2_test_inventory_2026-11-30.txt",
+      "name": "test_inventory",
+      "output": "test inventory and discovery: {'foundation': 5, 'phase_ii': 15, 'phase_ii_b': 25, 'discovered_foundation': 5, 'discovered_research': 40}"
+    },
+    {
+      "exit_code": 0,
+      "log": "phase2b_wsl2_lean_source_2026-11-30.txt",
+      "name": "lean_source",
+      "output": "checked 2 Lean files: no placeholder or custom axiom declarations"
+    }
+  ],
+  "platform": "Linux",
+  "python": "3.14.4",
+  "recorded_date": "2026-11-30",
+  "test_runs": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "test_model"
+      ],
+      "elapsed_seconds": 0.175,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_normal_foundation_2026-11-30.txt",
+      "mode": "normal",
+      "suite": "foundation",
+      "tests_reported": 5
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py"
+      ],
+      "elapsed_seconds": 8.329,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_normal_research_2026-11-30.txt",
+      "mode": "normal",
+      "suite": "research",
+      "tests_reported": 40
+    },
+    {
+      "command": [
+        "python",
+        "-O",
+        "-m",
+        "unittest",
+        "test_model"
+      ],
+      "elapsed_seconds": 0.325,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_O_foundation_2026-11-30.txt",
+      "mode": "O",
+      "suite": "foundation",
+      "tests_reported": 5
+    },
+    {
+      "command": [
+        "python",
+        "-O",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py"
+      ],
+      "elapsed_seconds": 8.591,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_O_research_2026-11-30.txt",
+      "mode": "O",
+      "suite": "research",
+      "tests_reported": 40
+    },
+    {
+      "command": [
+        "python",
+        "-OO",
+        "-m",
+        "unittest",
+        "test_model"
+      ],
+      "elapsed_seconds": 0.299,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_OO_foundation_2026-11-30.txt",
+      "mode": "OO",
+      "suite": "foundation",
+      "tests_reported": 5
+    },
+    {
+      "command": [
+        "python",
+        "-OO",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py"
+      ],
+      "elapsed_seconds": 8.628,
+      "exit_code": 0,
+      "log": "phase2b_wsl2_OO_research_2026-11-30.txt",
+      "mode": "OO",
+      "suite": "research",
+      "tests_reported": 40
+    }
+  ]
+}

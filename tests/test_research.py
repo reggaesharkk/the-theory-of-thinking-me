@@ -10,7 +10,7 @@ from artificial_world.machine import (
     FiniteStateObserver,
     all_three_state_candidates,
     behavior_distance,
-    causal_distance,
+    table_distance_v2,
     normalized_information_gain,
     query_set,
     reconstruct,
@@ -91,7 +91,7 @@ class ArtificialWorldTests(unittest.TestCase):
         proposal, n_consistent, n_searched = reconstruct(WORLD_A, queries)
         self.assertEqual(n_searched, 3**6 * 2**3)
         self.assertGreaterEqual(n_consistent, 1)
-        self.assertEqual(causal_distance(WORLD_A, proposal), 0.0)
+        self.assertEqual(table_distance_v2(WORLD_A, proposal), 0)
         self.assertEqual(behavior_distance(WORLD_A, proposal, query_set(6)), 0.0)
 
     def test_self_model_score_is_independent_of_world_reconstruction(self):
@@ -99,7 +99,7 @@ class ArtificialWorldTests(unittest.TestCase):
         poor = self_model_accuracy((0, 1, 0, 1), (1, 1, 0, 0))
         self.assertEqual(good, 1.0)
         self.assertEqual(poor, 0.5)
-        self.assertEqual(causal_distance(WORLD_A, WORLD_A), 0.0)
+        self.assertEqual(table_distance_v2(WORLD_A, WORLD_A), 0)
 
     def test_information_score_is_entropy_reduction_not_reconstruction_score(self):
         self.assertEqual(normalized_information_gain(5832, 5832), 0.0)
@@ -109,7 +109,7 @@ class ArtificialWorldTests(unittest.TestCase):
     def test_nonidentifiable_unreachable_rules(self):
         queries = query_set(6)
         self.assertEqual(behavior_distance(UNREACHABLE_CONTROL_A, UNREACHABLE_CONTROL_B, queries), 0.0)
-        self.assertGreater(causal_distance(UNREACHABLE_CONTROL_A, UNREACHABLE_CONTROL_B), 0.0)
+        self.assertGreater(table_distance_v2(UNREACHABLE_CONTROL_A, UNREACHABLE_CONTROL_B), 0)
 
     def test_noise_replay_is_seeded(self):
         first = WORLD_A.run_noisy((0, 1, 0, 1), 0.25, seed=20261129)

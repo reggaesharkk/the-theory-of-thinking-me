@@ -1,0 +1,84 @@
+SANITIZED PUBLIC TRANSCRIPTION. Derived from the corresponding private original; not byte-identical. Local account and host identifiers are redacted.
+Historical PASS text is not a proof certificate. The Ubuntu script uses Python assert statements, which Python removes under -O/-OO; the PowerShell script prints verdicts but does not turn every failed condition into a nonzero exit.
+
+# PowerShell Mathematical Verification of "A Recursive Information-Consciousness Cosmology"
+# Checks: (1) Coupled ODE steady-state fixed point & Figure 2 parameters,
+#         (2) Figure 3 closure-proximity sensitivity grid (Pi_proxy = R* * Psi*),
+#         (3) Section 6 explanatory depth asymptote (dH/dGamma = -q + sK).
+
+$ErrorActionPreference = "Stop"
+Write-Host "=== COSMOLOGY PAPER MATHEMATICAL AUDIT (SECTIONS 3, 5, 6) ===" -ForegroundColor Cyan
+
+# 1. Section 3 & Figure 2 Parameters: a=1.2, b=0.35, c=1.0, d=0.30, e=0.55, f=0.25, g=0.45, T=1.0
+function Simulate-ClosureODE {
+    param(
+        [double]$a = 1.2, [double]$b = 0.35,
+        [double]$c = 1.0, [double]$d = 0.30,
+        [double]$e = 0.55, [double]$f = 0.25, [double]$g = 0.45,
+        [double]$T = 1.0, [double]$dt = 0.01, [int]$steps = 4000
+    )
+    [double]$R = 0.01
+    [double]$Psi = 0.01
+    [double]$Gamma = 0.01
+
+    for ($i = 0; $i -lt $steps; $i++) {
+        $dR     = $a * $Gamma * $T * (1.0 - $R) - $b * $R
+        $dPsi   = $c * $R * (1.0 - $Psi) - $d * $Psi
+        $dGamma = $e * $Psi + $f * $T - $g * $Gamma
+
+        $R     += $dt * $dR
+        $Psi   += $dt * $dPsi
+        $Gamma += $dt * $dGamma
+    }
+
+    # Exact algebraic steady-state residual check (dR/dt = dPsi/dt = dGamma/dt = 0)
+    $resR     = [Math]::Abs($a * $Gamma * $T * (1.0 - $R) - $b * $R)
+    $resPsi   = [Math]::Abs($c * $R * (1.0 - $Psi) - $d * $Psi)
+    $resGamma = [Math]::Abs($e * $Psi + $f * $T - $g * $Gamma)
+    $maxRes   = [Math]::Max($resR, [Math]::Max($resPsi, $resGamma))
+
+    return [PSCustomObject]@{
+        R_star   = [Math]::Round($R, 6)
+        Psi_star = [Math]::Round($Psi, 6)
+        Gam_star = [Math]::Round($Gamma, 6)
+        Pi_proxy = [Math]::Round(($R * $Psi), 6)
+        MaxResid = $maxRes
+    }
+}
+
+$fig2 = Simulate-ClosureODE
+Write-Host "`n[1] Figure 2 Steady-State Check (t = 40, a=1.2, c=1.0):" -ForegroundColor Yellow
+$fig2 | Format-Table -AutoSize
+
+$boundedPass = ($fig2.R_star -gt 0 -and $fig2.R_star -lt 1) -and ($fig2.Psi_star -gt 0 -and $fig2.Psi_star -lt 1) -and ($fig2.MaxResid -lt 1e-6)
+Write-Host ("    Verdict: " + $(if ($boundedPass) { "PASS — Smooth monotone approach to bounded steady state (residual < 1e-6)" } else { "FAIL" })) -ForegroundColor Green
+
+# 2. Section 5 & Figure 3 Sensitivity Grid: Closure is graded & coefficient-dependent, not automatic
+Write-Host "`n[2] Figure 3 Closure-Proximity Grid (Pi_proxy = R* * Psi* across (a, c)):" -ForegroundColor Yellow
+$gridResults = foreach ($aVal in @(0.2, 1.2, 2.5)) {
+    foreach ($cVal in @(0.2, 1.0, 2.5)) {
+        $sim = Simulate-ClosureODE -a $aVal -c $cVal
+        [PSCustomObject]@{
+            a        = $aVal
+            c        = $cVal
+            R_star   = $sim.R_star
+            Psi_star = $sim.Psi_star
+            Pi_proxy = $sim.Pi_proxy
+        }
+    }
+}
+$gridResults | Format-Table -AutoSize
+
+$lowPi  = ($gridResults | Where-Object { $_.a -eq 0.2 -and $_.c -eq 0.2 }).Pi_proxy
+$highPi = ($gridResults | Where-Object { $_.a -eq 2.5 -and $_.c -eq 2.5 }).Pi_proxy
+$gridPass = ($lowPi -lt 0.25) -and ($highPi -gt 0.80) -and ($highPi -gt $lowPi)
+Write-Host ("    Verdict: " + $(if ($gridPass) { "PASS — Closure fails in weak coupling (Pi=$lowPi) and approaches 1 in strong coupling (Pi=$highPi)" } else { "FAIL" })) -ForegroundColor Green
+
+# 3. Section 6 Moving-Origin Equation: dH/dGamma = -q + sK
+Write-Host "`n[3] Section 6 Explanatory Depth Equation (dH/dGamma = -q + sK):" -ForegroundColor Yellow
+$closingRate   = -1.0 + 0.6 * 1.0   # q=1.0 > sK=0.6 -> dH/dGamma = -0.4 < 0 (converges)
+$retreatRate   = -0.5 + 0.6 * 1.0   # sK=0.6 > q=0.5 -> dH/dGamma = +0.1 > 0 (asymptotic retreat)
+$sec6Pass = ($closingRate -lt 0) -and ($retreatRate -gt 0)
+Write-Host "    Regime A (q > sK): dH/dGamma = $closingRate  -> Explanatory depth shrinks toward closure"
+Write-Host "    Regime B (sK > q): dH/dGamma = +$retreatRate -> Apparent origin retreats asymptotically"
+Write-Host ("    Verdict: " + $(if ($sec6Pass) { "PASS — Both regimes verified" } else { "FAIL" })) -ForegroundColor Green

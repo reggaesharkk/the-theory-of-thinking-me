@@ -1,41 +1,97 @@
 {
-  "verification_date": "2026-11-29",
+  "verification_date": "2026-11-30",
   "branch": "codex/theory-of-me-phase2",
-  "foundation_commit": "e3fa182555c06ddcb9e15bd995e6b4735e34ece7",
+  "base_commit": "e3fa182555c06ddcb9e15bd995e6b4735e34ece7",
   "source_handling": {
     "preserve_original_bytes": true,
     "publish_raw_attachments": false,
-    "reason": "No redistribution license was supplied; transcripts contain device-local identifiers.",
+    "reason": "The user selected Phase II deliverables only for Drive. The manuscript has no confirmed public redistribution notice in the reviewed copy; transcripts contain local identifiers. Sanitized historical replay excerpts are separately labeled.",
     "source_sha256_ledger": "evidence/source_hashes.json"
   },
-  "mathematical_scope": {
-    "phase_i_parameters_strictly_positive": true,
-    "constant_input_global_convergence": "proved analytically by cooperative lower/upper solution squeeze plus local Hurwitz stability",
-    "global_contraction": "not inferred from local stability; sufficient weighted contraction condition fails at nominal parameters",
-    "variable_input_convergence": "claimed only for continuous bounded nonnegative input converging to a constant, with T_infinity=0 treated separately",
-    "endogenous_model": "new candidate extension; conclusions are limited to the fixed supplied coefficient set where stated"
+  "endogenous_model": {
+    "equations": [
+      "R'=a*Gamma*T*(1-R)-b*R",
+      "Psi'=c*R*(1-Psi)-d*Psi",
+      "Gamma'=e*Psi+f*T-g*Gamma",
+      "T'=alpha*R*Psi*(1-T/Tmax)-beta*T+u"
+    ],
+    "nominal_parameters": {
+      "a": "6/5",
+      "b": "7/20",
+      "c": "1",
+      "d": "3/10",
+      "e": "11/20",
+      "f": "1/4",
+      "g": "9/20",
+      "Tmax": "1"
+    },
+    "beta_for_reported_alpha_threshold": "7/20",
+    "Tcrit_interval": [
+      "0.2290853819477",
+      "0.2290853819478"
+    ],
+    "kcrit_interval_alpha_over_beta": [
+      "1.34048154236",
+      "1.34048154237"
+    ],
+    "alpha_crit_at_beta_0_35": [
+      "0.469168539826",
+      "0.4691685398295"
+    ],
+    "fold": "Exact rational interval enclosure proves k''>0, parameter transversality, and nonzero reduced quadratic coefficient; the analytic Schur/Perron argument proves a simple dominant zero eigenvalue and strict stability of the other modes.",
+    "global_claims": "Extinction is locally exponentially stable for all positive alpha and beta. Global extinction is proved only for nominal coefficients, autonomous u=0, and k<kcrit. Above threshold coexistence of two local attractors is established; basin geometry and global persistence are open."
   },
   "artificial_world": {
-    "primary_environment": "three-state deterministic binary-output Mealy machine with two actions",
+    "historical_api_name": "MealyMachine retained as a compatibility alias",
+    "actual_semantics": "three-state deterministic Moore machine; binary output attached to each state, including reset state 0",
     "candidate_count": 5832,
-    "operator": "lexicographically first candidate consistent with the declared finite reset-query budget",
-    "distance": "normalized full-table Hamming distance minimized over reset-preserving state permutations",
-    "operator_contraction": "counterexample retained; distance expands from 2/10 to 3/10 for one fixed budget",
-    "observer_status": "self-model scoring stub exists; no adaptive self-modeling observer or confirmatory control comparison exists"
+    "count_interpretation": "labeled tables; not distinct machines modulo state relabeling",
+    "distance_v1": "historical all-permutations table mismatch plus reset mismatch, denominator 10",
+    "distance_v2": "root-preserving relabelings only, table mismatch, denominator 9; pseudometric on labeled tables and metric on rooted-isomorphism classes",
+    "historical_witness_v1": "2/10 -> 3/10",
+    "historical_pair_v2_replay": "4/9 -> 3/9",
+    "new_v2_witness": "1/9 -> 2/9",
+    "finite_query_budget": "all reset queries through action length four",
+    "finite_family_results": {
+      "transcript_classes": 1054,
+      "maximum_class_diameter": "8/9",
+      "worst_minimax_radius": "6/9",
+      "classes_identifiable_up_to_rooted_isomorphism": 1028,
+      "all_labeled_targets_identifiable": false
+    }
   },
-  "protocol": {
-    "version": "0.1",
-    "status": "frozen prospective specification; confirmatory study not run",
-    "sha256_file": "evidence/protocol_sha256.txt"
+  "self_model_observer": {
+    "status": "development feasibility only",
+    "mechanism": "forecast FIFO memory, candidate-posterior count, and next acquisition policy; feed the internal forecast into query choice",
+    "target_scope": "one World A target; not confirmatory",
+    "matched_computation": false,
+    "confirmatory_run": false,
+    "claim_boundary": "Internal self-process predictions are scored independently from world reconstruction. No general predictive benefit, cognitive metacognition, consciousness, or physical self-reconstruction is claimed."
   },
   "formal_verification": {
     "toolchain": "Lean 4.35.0",
     "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-    "no_sorry_or_custom_axiom": true,
-    "ode_theorems_kernel_checked": false
+    "custom_axioms_or_placeholders": false,
+    "ode_theorems_kernel_checked": false,
+    "declaration_ledger": "docs/FORMAL_PROOF_LEDGER.md",
+    "build_receipt": "receipts/phase2b_lean_build_2026-11-30.txt"
+  },
+  "research_ecosystem": {
+    "repositories_audited": 20,
+    "external_code_imported": false,
+    "private_artifacts_published": false,
+    "python_reference_authoritative": true
+  },
+  "manifests": {
+    "complete_repository_manifest": "MANIFEST_SHA256.txt",
+    "phase_ii_payload_manifest": "PAYLOAD_MANIFEST_SHA256.txt",
+    "payload_excludes_seven_inherited_foundation_files": true,
+    "complete_manifest_excludes_self_file": true,
+    "complete_manifest_includes_payload_manifest": true
   },
   "rights": {
     "new_license_grant": false,
-    "other_ecosystem_repositories_modified": false
+    "other_ecosystem_repositories_modified": false,
+    "hash_receipts_are_authenticated_provenance": false
   }
 }

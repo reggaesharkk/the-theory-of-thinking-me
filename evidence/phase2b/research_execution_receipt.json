@@ -1,0 +1,1265 @@
+{
+  "arms": [
+    {
+      "acquisition_history": [
+        {
+          "active_expected_entropy": 9.069094356749485,
+          "actual_candidate_count_after_memory_update": 378,
+          "actual_query": [
+            0,
+            1,
+            0
+          ],
+          "buffer_before": [],
+          "information_gain": 3.4406806475774516,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 9.069094356749485,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 378,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            0,
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 5.941394292222251,
+          "actual_candidate_count_after_memory_update": 72,
+          "actual_query": [
+            1,
+            0,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "information_gain": 2.6208481319988213,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 5.941394292222251,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 72,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            1,
+            0,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 4.881144657666536,
+          "actual_candidate_count_after_memory_update": 6,
+          "actual_query": [
+            1,
+            1,
+            1
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "information_gain": 1.2887803437757759,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 4.881144657666536,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 6,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            1,
+            1,
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 2,
+          "actual_query": [
+            0,
+            0,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "information_gain": 1.584962500721156,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 1.6666666666666665,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 2,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0,
+            0,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 2,
+          "actual_query": [
+            0,
+            1
+          ],
+          "buffer_before": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "information_gain": 0.0,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 1.0,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 2,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0,
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 2,
+          "actual_query": [
+            1,
+            1,
+            0
+          ],
+          "buffer_before": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "information_gain": 0.0,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 1.0,
+          "mode": "self_model",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 2,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            1,
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "candidate_reconstruction": {
+        "outputs": [
+          0,
+          1,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "computation_budget": {
+        "buffer_evictions": 3,
+        "buffer_writes": 6,
+        "candidate_output_symbol_predictions_for_current_state_and_updates": 312870,
+        "candidate_policy_output_symbol_predictions": 299786,
+        "candidate_policy_trace_simulations": 87530,
+        "candidate_policy_transition_predictions": 212256,
+        "candidate_tables_materialized_for_declared_prior": 5832,
+        "candidate_tables_scanned_for_current_state_and_updates": 81648,
+        "candidate_trace_simulations_for_current_state_and_updates": 78260,
+        "candidate_transition_predictions_for_current_state_and_updates": 234610,
+        "forecast_candidate_output_symbol_predictions": 6343190,
+        "forecast_candidate_tables_scanned": 1621296,
+        "forecast_candidate_trace_simulations": 1657756,
+        "forecast_candidate_transition_predictions": 4685434,
+        "forecast_filter_comparisons": 1657756,
+        "heldout_proposal_output_symbols_predicted": 106,
+        "heldout_scoring_queries": 25,
+        "heldout_target_output_symbols_for_scoring": 106,
+        "independent_audit_candidate_output_symbol_predictions": 144654,
+        "independent_audit_candidate_tables_scanned": 34992,
+        "independent_audit_candidate_trace_simulations": 36178,
+        "independent_audit_candidate_transition_predictions": 108476,
+        "observed_world_output_symbols_including_reset_outputs": 23,
+        "query_candidates_scored": 69,
+        "resets": 6,
+        "self_model_policy_probes": 69,
+        "world_action_transitions": 17,
+        "world_queries": 6
+      },
+      "independent_audit": "buffer eviction, retained queries, and candidate count after each acquired output; independent of reconstruction fidelity",
+      "information_budget": {
+        "action_transitions": 17,
+        "observed_output_symbols_including_reset": 23,
+        "resets": 6,
+        "world_queries": 6
+      },
+      "name": "self_model",
+      "output_metrics": {
+        "heldout_output_error": 0.0,
+        "internal_self_process_accuracy": 1.0,
+        "internal_self_process_predictions": 6,
+        "remaining_consistent_candidates": 2,
+        "rooted_table_error_exact": "0"
+      }
+    },
+    {
+      "acquisition_history": [
+        {
+          "active_expected_entropy": 9.069094356749485,
+          "actual_candidate_count_after_memory_update": 378,
+          "actual_query": [
+            0,
+            1,
+            0
+          ],
+          "buffer_before": [],
+          "information_gain": 3.4406806475774516,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 9.069094356749485,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 378,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            0,
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 5.941394292222251,
+          "actual_candidate_count_after_memory_update": 72,
+          "actual_query": [
+            1,
+            0,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "information_gain": 2.6208481319988213,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 5.941394292222251,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 72,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            1,
+            0,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 4.881144657666536,
+          "actual_candidate_count_after_memory_update": 6,
+          "actual_query": [
+            1,
+            1,
+            1
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "information_gain": 1.2887803437757759,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 4.881144657666536,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 6,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            1,
+            1,
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 2,
+          "actual_query": [
+            0,
+            0,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "information_gain": 1.584962500721156,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 1.6666666666666665,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 2,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0,
+            0,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 4,
+          "actual_query": [
+            0
+          ],
+          "buffer_before": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "information_gain": 0.0,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 2.0,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 4,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 1.0,
+          "actual_candidate_count_after_memory_update": 18,
+          "actual_query": [
+            0,
+            1
+          ],
+          "buffer_before": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "information_gain": 1.0,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 4.669925001442312,
+          "mode": "ablation",
+          "observed_output_trace": [
+            0,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 18,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0,
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "candidate_reconstruction": {
+        "outputs": [
+          0,
+          1,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "computation_budget": {
+        "buffer_evictions": 3,
+        "buffer_writes": 6,
+        "candidate_output_symbol_predictions_for_current_state_and_updates": 312970,
+        "candidate_policy_output_symbol_predictions": 299848,
+        "candidate_policy_trace_simulations": 87548,
+        "candidate_policy_transition_predictions": 212300,
+        "candidate_tables_materialized_for_declared_prior": 5832,
+        "candidate_tables_scanned_for_current_state_and_updates": 81648,
+        "candidate_trace_simulations_for_current_state_and_updates": 78368,
+        "candidate_transition_predictions_for_current_state_and_updates": 234602,
+        "forecast_candidate_output_symbol_predictions": 6485606,
+        "forecast_candidate_tables_scanned": 1656288,
+        "forecast_candidate_trace_simulations": 1693720,
+        "forecast_candidate_transition_predictions": 4791886,
+        "forecast_filter_comparisons": 1693720,
+        "heldout_proposal_output_symbols_predicted": 108,
+        "heldout_scoring_queries": 25,
+        "heldout_target_output_symbols_for_scoring": 108,
+        "independent_audit_candidate_output_symbol_predictions": 144686,
+        "independent_audit_candidate_tables_scanned": 34992,
+        "independent_audit_candidate_trace_simulations": 36214,
+        "independent_audit_candidate_transition_predictions": 108472,
+        "observed_world_output_symbols_including_reset_outputs": 21,
+        "query_candidates_scored": 69,
+        "resets": 6,
+        "self_model_policy_probes": 69,
+        "world_action_transitions": 15,
+        "world_queries": 6
+      },
+      "independent_audit": "buffer eviction, retained queries, and candidate count after each acquired output; independent of reconstruction fidelity",
+      "information_budget": {
+        "action_transitions": 15,
+        "observed_output_symbols_including_reset": 21,
+        "resets": 6,
+        "world_queries": 6
+      },
+      "name": "ablation",
+      "output_metrics": {
+        "heldout_output_error": 0.39814814814814814,
+        "internal_self_process_accuracy": 1.0,
+        "internal_self_process_predictions": 6,
+        "remaining_consistent_candidates": 18,
+        "rooted_table_error_exact": "2/9"
+      }
+    },
+    {
+      "acquisition_history": [
+        {
+          "active_expected_entropy": 9.71729375396636,
+          "actual_candidate_count_after_memory_update": 486,
+          "actual_query": [
+            0,
+            1
+          ],
+          "buffer_before": [],
+          "information_gain": 2.792481250360577,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 9.71729375396636,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 486,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            0,
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 7.024491587133576,
+          "actual_candidate_count_after_memory_update": 108,
+          "actual_query": [
+            1,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1
+            ]
+          ],
+          "information_gain": 1.9003209164722046,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 7.024491587133576,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1,
+            0
+          ],
+          "predicted_candidate_count_after_memory_update": 108,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 6.251629167387823,
+          "actual_candidate_count_after_memory_update": 12,
+          "actual_query": [
+            0,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "information_gain": 0.5032583347756452,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 6.251629167387823,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 12,
+          "predicted_eviction_count": 0,
+          "predicted_next_query": [
+            0,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 2.0,
+          "actual_candidate_count_after_memory_update": 12,
+          "actual_query": [
+            1,
+            1,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "information_gain": 1.584962500721156,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 3.584962500721156,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 12,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            1,
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 3.584962500721156,
+          "actual_candidate_count_after_memory_update": 138,
+          "actual_query": [
+            1
+          ],
+          "buffer_before": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "information_gain": 0.0,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 7.108524456778169,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 138,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            1
+          ],
+          "predicted_retained_queries": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "active_expected_entropy": 6.328898721105274,
+          "actual_candidate_count_after_memory_update": 24,
+          "actual_query": [
+            0,
+            1,
+            0
+          ],
+          "buffer_before": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "information_gain": 0.7796257356728953,
+          "internal_candidate_count_prediction_correct": true,
+          "memory_expected_entropy": 6.5525302949251225,
+          "mode": "sham",
+          "observed_output_trace": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "predicted_candidate_count_after_memory_update": 24,
+          "predicted_eviction_count": 1,
+          "predicted_next_query": [
+            0,
+            1,
+            0
+          ],
+          "predicted_retained_queries": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "candidate_reconstruction": {
+        "outputs": [
+          0,
+          1,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "computation_budget": {
+        "buffer_evictions": 3,
+        "buffer_writes": 6,
+        "candidate_output_symbol_predictions_for_current_state_and_updates": 263928,
+        "candidate_policy_output_symbol_predictions": 311784,
+        "candidate_policy_trace_simulations": 90756,
+        "candidate_policy_transition_predictions": 221028,
+        "candidate_tables_materialized_for_declared_prior": 5832,
+        "candidate_tables_scanned_for_current_state_and_updates": 81648,
+        "candidate_trace_simulations_for_current_state_and_updates": 81888,
+        "candidate_transition_predictions_for_current_state_and_updates": 182040,
+        "forecast_candidate_output_symbol_predictions": 6329436,
+        "forecast_candidate_tables_scanned": 1761264,
+        "forecast_candidate_trace_simulations": 1835508,
+        "forecast_candidate_transition_predictions": 4493928,
+        "forecast_filter_comparisons": 1835508,
+        "heldout_proposal_output_symbols_predicted": 110,
+        "heldout_scoring_queries": 25,
+        "heldout_target_output_symbols_for_scoring": 110,
+        "independent_audit_candidate_output_symbol_predictions": 119490,
+        "independent_audit_candidate_tables_scanned": 34992,
+        "independent_audit_candidate_trace_simulations": 37758,
+        "independent_audit_candidate_transition_predictions": 81732,
+        "observed_world_output_symbols_including_reset_outputs": 19,
+        "query_candidates_scored": 69,
+        "resets": 6,
+        "self_model_policy_probes": 69,
+        "world_action_transitions": 13,
+        "world_queries": 6
+      },
+      "independent_audit": "buffer eviction, retained queries, and candidate count after each acquired output; independent of reconstruction fidelity",
+      "information_budget": {
+        "action_transitions": 13,
+        "observed_output_symbols_including_reset": 19,
+        "resets": 6,
+        "world_queries": 6
+      },
+      "name": "sham",
+      "output_metrics": {
+        "heldout_output_error": 0.2909090909090909,
+        "internal_self_process_accuracy": 1.0,
+        "internal_self_process_predictions": 6,
+        "remaining_consistent_candidates": 24,
+        "rooted_table_error_exact": "1/3"
+      }
+    }
+  ],
+  "budget_comparison": {
+    "computation_matched": false,
+    "interpretation": "The forecast-guided arm adds computation; no equal-compute benefit comparison is claimed.",
+    "query_and_transition_caps_match_across_observational_arms": true
+  },
+  "claim_boundary": [
+    "The internal self-process score is exact replay agreement for buffer eviction, retained queries, and posterior size; it is not defined from world reconstruction error.",
+    "The independent auditor recomputes those internal predictions from the log.",
+    "This is a software prototype, not a validated cognitive self-model and not a confirmatory study.",
+    "No significance test, population estimate, or claim of improved world reconstruction is made."
+  ],
+  "configuration": {
+    "acquisition_pool": "reset strings of lengths 1 through 3",
+    "candidate_family": "all 5,832 labeled tables",
+    "heldout_pool": "reset strings through length 4, excluding acquired queries",
+    "max_queries": 6,
+    "memory_capacity": 3,
+    "transition_budget_cap": 18
+  },
+  "environment": {
+    "architecture": "ARM64",
+    "platform": "Windows",
+    "python": "3.12.10"
+  },
+  "evaluation_protocol": {
+    "path": "docs/RECURSIVE_CLOSURE_PROTOCOL_v0.2_DEVELOPMENT.md",
+    "sha256": "5bbc358a6c82da534076cde341a7fadffd2847c138822024d614e2be4a02d0fe",
+    "status": "development specification; not preregistered; not confirmatory"
+  },
+  "evidence_class": "DEVELOPMENT_FEASIBILITY_ONLY",
+  "observer_source_revisions": {
+    "experiment_and_independent_auditor": {
+      "git_blob_sha1": "c177d5a9b226b336f0cb71dc40136b0725c43e11",
+      "path": "experiments/self_model_development.py",
+      "sha256": "68067be7dc88d1f6eb5a0eeeaa264e40fb82d409789ec1407c9c02b0f8967738"
+    },
+    "observer": {
+      "git_blob_sha1": "001e7a47fb3df0622a134a79d6f7e7f806e8ca5c",
+      "path": "artificial_world/self_model.py",
+      "sha256": "44bbf2c339a3a8f111cff016af40e222c5daa2f86224e8e1faf2f4594252a0a9"
+    },
+    "protocol_builder": {
+      "git_blob_sha1": "a4e04f9e641b89d7561313d8fd7edbf86f095700",
+      "path": "scripts/build_phase2b_receipt.py",
+      "sha256": "32fb2e3ea183a10b2c0714fd64c1d0169c5ef42cee86ae764f87aec4db391558"
+    },
+    "world_specification_and_machine": {
+      "git_blob_sha1": "7e2e360fa6094c6214f3f13465201c2b05a62231",
+      "path": "artificial_world/machine.py",
+      "sha256": "2aa8fac4d7afd5fd534dca542adfc89c7109012e6bcebc5b9a175e56d559631e"
+    }
+  },
+  "oracle_upper_bound": {
+    "arm": "oracle_privileged_upper_bound",
+    "claim_boundary": "Upper bound only; privileged hidden-target outputs are counted separately and make it incomparable to the observational arms.",
+    "queries": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "resource_costs": {
+      "candidate_query_trace_simulations": 83572,
+      "observed_world_output_symbols_including_reset_outputs": 20,
+      "privileged_hidden_target_output_symbols_disclosed_before_selection": 236,
+      "privileged_hidden_target_query_lookups": 69,
+      "resets": 6,
+      "world_action_transitions": 14,
+      "world_queries": 6
+    }
+  },
+  "receipt_version": "phase2b-development-run-v1",
+  "recorded_date": "2026-11-30",
+  "trust_and_authorization": {
+    "authorization": "No signature, identity binding, or approval attestation is implemented.",
+    "integrity": "SHA-256 and Git blob identifiers link exact bytes.",
+    "mathematical_correctness": "Not inferred from the receipt; see separate theorem/certificate records.",
+    "replay": "The script and independent log auditor were executed for this development run."
+  },
+  "verification_status": {
+    "causal_relevance_check": {
+      "interpretation": "The memory forecast is used in the acquisition score; this single development target cannot establish benefit.",
+      "self_model_changed_acquisition_order_vs_ablation": true
+    },
+    "linked_phase2b_evidence": {
+      "counterexample_result": {
+        "git_blob_sha1": "220922597f45e8cf87a177a1ec60023c4677d451",
+        "path": "evidence/phase2b/operator_counterexample_v2.json",
+        "sha256": "11e7c97a9eadb6b82269ad4e903f306883d45591b0dbfb9146631c1294c27a86"
+      },
+      "development_observer_result": {
+        "git_blob_sha1": "41f961d45587a55d39d39784c7a5d15141d575a3",
+        "path": "evidence/phase2b/self_model_development.json",
+        "sha256": "559ef205d48b8c7c246fe58ae6a54cc58877c52c2632895c6b330358bd93c084"
+      },
+      "finite_reconstruction_result": {
+        "git_blob_sha1": "4bcda6ab949e1cfa938b67faae180825d04017b2",
+        "path": "evidence/phase2b/finite_family_bounds.json",
+        "sha256": "305b5361afbcd81a527cde2fbdd4643f4c1c2710d87179447c45438687c66d8e"
+      },
+      "threshold_certificate": {
+        "git_blob_sha1": "2e4cf63f38aa2a721e9d0f1e8e01ef819b7b7379",
+        "path": "evidence/phase2b/threshold_analysis.json",
+        "sha256": "5a560df61c23f0dd9577803fa6c077082de3aeb0082e84c6afa07c32ca0010f0"
+      }
+    },
+    "observer_replay": "completed; independent memory/prediction audit passed for every logged step",
+    "test_inventory_receipt": "receipts/phase2b_test_inventory_2026-11-30.json",
+    "windows_test_receipt": "receipts/phase2b_windows_test_matrix_2026-11-30.json",
+    "wsl2_test_receipt": "receipts/phase2b_wsl2_test_matrix_2026-11-30.json"
+  },
+  "world": {
+    "specification": {
+      "git_blob_sha1": "7e2e360fa6094c6214f3f13465201c2b05a62231",
+      "path": "artificial_world/machine.py",
+      "sha256": "2aa8fac4d7afd5fd534dca542adfc89c7109012e6bcebc5b9a175e56d559631e"
+    },
+    "target_digest_boundary": "Unsalted integrity digest only; WORLD_A is declared in public source, so this digest does not hide the target or provide a secrecy commitment.",
+    "target_name": "World A only; deliberately excluded from any confirmatory cohort",
+    "target_record": {
+      "action_count": 2,
+      "outputs": [
+        0,
+        1,
+        1
+      ],
+      "reset_state": 0,
+      "state_count": 3,
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "target_sha256": "0d2bc1f8019e721e52067f26b3fcfe4e93ce4a260ae4e57946264366a5a258ce"
+  }
+}

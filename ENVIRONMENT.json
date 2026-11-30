@@ -34,12 +34,35 @@
       "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "lake_build_status": "success_default_core_and_optional_mathlib_target",
       "mathlib_cache_files_downloaded": 893,
-      "mathlib_target_exit_code": 0
+      "mathlib_target_exit_code": 0,
+      "phase2b_final_build_receipt": "receipts/phase2b_lean_build_2026-11-30.txt",
+      "phase2b_final_build_status": "success_both_targets; one unused-simp-argument linter warning",
+      "mathlib_olean_artifacts_present": 8643
     }
   },
   "random_seed": 20261129,
   "source_hash_methods": [
     "Windows Get-FileHash SHA256",
     "Python hashlib.sha256"
-  ]
+  ],
+  "phase2b_test_matrix": {
+    "recorded_date": "2026-11-30",
+    "tests_by_suite": {
+      "foundation": 5,
+      "phase_ii": 15,
+      "phase_ii_b": 25,
+      "discovered_foundation": 5,
+      "discovered_research": 40
+    },
+    "modes": [
+      "normal",
+      "-O",
+      "-OO"
+    ],
+    "per_platform_runs": 6,
+    "per_platform_test_executions": 135,
+    "windows_receipt": "receipts/phase2b_windows_test_matrix_2026-11-30.json",
+    "wsl2_receipt": "receipts/phase2b_wsl2_test_matrix_2026-11-30.json",
+    "all_recorded_runs_passed": true
+  }
 }

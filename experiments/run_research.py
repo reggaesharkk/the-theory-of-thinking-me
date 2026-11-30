@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from artificial_world.machine import (  # noqa: E402
-    WORLD_A, behavior_distance, causal_distance, normalized_information_gain,
+    WORLD_A, behavior_distance, table_distance_v2, normalized_information_gain,
     query_set, reconstruct, self_model_accuracy,
 )
 from experiments.threshold_analysis import (  # noqa: E402
@@ -224,8 +224,8 @@ def main():
     upper_branch = [(kcrit, tcrit), *high_branch]
     svg_line_chart(PLOTS / "endogenous_equilibrium_branches.svg", "Positive equilibria and scalar fold of the endogenous model",
                    "gain ratio k = alpha/beta", "equilibrium technology T*",
-                   [("lower branch (numerical saddle at k=1.5)", lower_branch, "#dc2626"),
-                    ("upper branch (numerically stable at k=1.5)", upper_branch, "#2563eb")],
+                   [("lower branch (positive dominant eigenvalue by Schur sign)", lower_branch, "#dc2626"),
+                    ("upper branch (Hurwitz by Schur criterion)", upper_branch, "#2563eb")],
                    (kcrit, 2.5), (0.0, 1.0))
     branch_at_15 = [branch_record(t, 1.5, base, beta)
                     for t in (0.16201655329454903, 0.3327946615235934)]
@@ -259,7 +259,8 @@ def main():
             "query_count": count, "action_count": sum(map(len, all_queries[:count])),
             "consistent_candidates": consistent, "searched_candidates": searched,
             "gamma_w": normalized_information_gain(3**6 * 2**3, consistent),
-            "causal_error": causal_distance(WORLD_A, candidate),
+            "rule_table_error": float(table_distance_v2(WORLD_A, candidate)),
+            "rule_table_error_exact": str(table_distance_v2(WORLD_A, candidate)),
             "heldout_behavior_error": behavior_distance(WORLD_A, candidate, query_set(6)),
         })
     recursive = {"6_queries": [], "31_queries": []}
@@ -269,21 +270,21 @@ def main():
         for generation in range(8):
             recursive[label].append({
                 "generation": generation,
-                "fidelity_to_original": 1.0 - causal_distance(WORLD_A, current),
-                "consecutive_error": causal_distance(prev, current) if generation else 0.0,
+                "fidelity_to_original": 1.0 - float(table_distance_v2(WORLD_A, current)),
+                "consecutive_error": float(table_distance_v2(prev, current)) if generation else 0.0,
             })
             proposal, _consistent, _searched = reconstruct(current, all_queries[:count])
             prev, current = current, proposal
     svg_line_chart(PLOTS / "reconstruction_error_by_budget.svg", "Finite-state reconstruction error by query budget",
                    "reset query sequences", "normalized error", [
-                       ("causal rule-table error", [(x["query_count"], x["causal_error"]) for x in reconstruction_curve], "#dc2626"),
+                       ("rooted rule-table error", [(x["query_count"], x["rule_table_error"]) for x in reconstruction_curve], "#dc2626"),
                        ("held-out behavior error", [(x["query_count"], x["heldout_behavior_error"]) for x in reconstruction_curve], "#2563eb"),
                    ], (0.0, 31.0), (0.0, 1.0))
     recursive_series = []
     for label, color in (("6_queries", "#dc2626"), ("31_queries", "#2563eb")):
         recursive_series.append((label, [(x["generation"], x["fidelity_to_original"]) for x in recursive[label]], color))
     svg_line_chart(PLOTS / "recursive_generation_fidelity.svg", "Repeated reconstruction: fidelity to original target",
-                   "generation n", "1 - causal distance to U0", recursive_series, (0.0, 7.0), (0.0, 1.0))
+                   "generation n", "1 - rooted table distance to U0", recursive_series, (0.0, 7.0), (0.0, 1.0))
 
     history = write_trajectory_plot(base)
     periodic_late = [state for time, state in periodic_hist if time >= 200.0]
@@ -362,14 +363,14 @@ def main():
             "query_counts": reconstruction_curve,
             "recursive_fidelity": recursive,
             "operational_metrics": {
-                "R_w_after_31_queries": 1.0 - reconstruction_curve[-1]["causal_error"],
+                "R_w_after_31_queries": 1.0 - reconstruction_curve[-1]["rule_table_error"],
                 "Gamma_w_after_31_queries": reconstruction_curve[-1]["gamma_w"],
                 "Psi_w_policy_probe_example": self_model_accuracy((0, 1, 0, 1), (0, 1, 0, 1)),
                 "Psi_w_shuffled_probe_control": self_model_accuracy((0, 1, 0, 1), (1, 1, 0, 0)),
                 "interpretation": "Psi examples are detached scoring demonstrations; no self-model agent is implemented.",
             },
-            "iteration_rule": "C_B(U) = lexicographically first 3-state machine consistent with B reset experiments",
-            "distance": "minimum normalized output/transition/initial-table Hamming distance over state permutations",
+            "iteration_rule": "C_B(U) = lexicographically first 3-state Moore machine consistent with B reset experiments",
+            "distance": "v2 rooted table distance: output/transition Hamming distance over reset-preserving state permutations",
         },
         "interpretation": [
             "The t=40 weak-coupling residual is a vector-field value, not an equilibrium error bound.",
