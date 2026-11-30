@@ -2,7 +2,7 @@
 
 **Recorded:** 30 November 2026 (Asia/Calcutta)  
 **Research workspace:** D:  
-**Publication status:** privacy and third-party review cleared the three author-authorized foundational manuscripts; the original PDFs and a separately labeled cosmology display derivative are included. Both manifests are regenerated and verified. Exact-head x86-64 CI for this publication commit is the remaining automated gate; the PR remains a draft until it passes.
+**Publication status:** privacy and third-party review cleared the three author-authorized foundational manuscripts; the original PDFs and a separately labeled cosmology display derivative are included. Both manifests are regenerated and verified. Exact-head x86-64 CI passed on publication commit 1bb06ccd24b99a45399ae2ad8b94d25322b89634 (Actions run 46438915421; both jobs succeeded). This audit and manifest record is a documentation-only follow-up and requires a fresh current-head CI check before merge. PR #1 is ready for review; no reviewer approval has been recorded and it is not merged.
 
 ## Executive result
 
@@ -77,7 +77,7 @@ No custom axioms, `sorry`, `admit`, or `native_decide` remain in source. The rea
 
 The current inventory is 5 foundation tests, 15 Phase II tests, and 25 Phase II-B tests; dynamic discovery confirms 5 and 40 respectively. On Windows ARM64 (Python 3.12.10) and WSL2 ARM64/aarch64 (Python 3.14.4), the foundation suite (5) and research suite (40) passed in normal, `-O`, and `-OO` modes. Each platform therefore records six successful runs, with 135 test executions per platform. Inventory and Lean-source placeholder checks also pass on both platforms. Exact rational checks cover nine parameter-grid cases in addition to the nominal case; the full research harness regenerated its results and four plots into a fresh Phase II-B evidence directory.
 
-The complete repository manifest lists every public repository file except the manifest file itself; it includes the payload manifest. The layered Phase II payload manifest excludes itself and the inherited foundation files to avoid circularity. Both manifests were regenerated and checked after the final evidence edits. The x86-64 GitHub Actions run remains a separate third-environment gate and must pass before the PR is considered for merge.
+The complete repository manifest lists every public repository file except the manifest file itself; it includes the payload manifest. The layered Phase II payload manifest excludes itself and the inherited foundation files to avoid circularity. Both manifests were regenerated and checked after the final evidence edits. Actions run 46438915421 passed on publication commit 1bb06ccd24b99a45399ae2ad8b94d25322b89634. This documentation-and-manifest follow-up requires a fresh exact-head run before merge.
 
 ## Ecosystem and integration
 
@@ -85,6 +85,6 @@ The audit covers 20 repositories: 17 public external repositories, the target re
 
 ## Publication gates and open questions
 
-The existing draft PR and its history are retained. Manuscript publication clearance and visual review are complete, and the complete and payload manifests have been regenerated and independently checked. Both x86-64 Actions workflows must pass on the exact publication head before merge readiness is reported. If exact-head CI fails, correct it and rerun; a green workflow is computational verification, not proof of the mathematical analysis. Public materials include the three author-authorized manuscript originals and the separately labeled cosmology display derivative, sanitized historical transcriptions, and research receipts. Unredacted execution transcripts and unrelated private research remain excluded.
+The existing PR and its history are retained. Manuscript publication clearance and visual review are complete, and both manifests have been regenerated and independently checked. Exact-head CI passed on publication commit 1bb06ccd24b99a45399ae2ad8b94d25322b89634; the current documentation-and-manifest follow-up must pass its own exact-head run before merge. PR #1 is ready for review, has no review submissions yet, and remains unmerged. A green workflow is computational verification, not proof of the mathematical analysis. Public materials include the three author-authorized manuscript originals and the separately labeled cosmology display derivative, sanitized historical transcriptions, and research receipts. Unredacted execution transcripts and unrelated private research remain excluded.
 
 Open questions include the global basin boundary and persistence above threshold; whether the Schur/Perron sufficiency assumptions can be weakened; exact identifiability under richer adaptive query budgets; whether self-modeling adds value under matched computation and information budgets across multiple targets; and whether a later structured spectral-world study can pass both predictive and causal-reconstruction gates. A SharkByte implementation would require an independent trace-equivalence and resource-accounting result before any integration claim.
