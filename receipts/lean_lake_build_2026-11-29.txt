@@ -1,0 +1,24 @@
+Native WSL2 ARM64 Lean build receipt
+Date: 2026-11-29
+Lean: 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib revision pinned by lake-manifest.json: 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Command: lake build
+Scope: default target TheoryOfMe only (Lean core declarations)
+Exit code: 0
+
+Captured initial build output:
+ℹ [2/3] Built TheoryOfMe (125s)
+info: TheoryOfMe.lean:24:0: 'nominal_polynomial_at_zero_negative' does not depend on any axioms
+info: TheoryOfMe.lean:25:0: 'nominal_polynomial_at_one_positive' does not depend on any axioms
+info: TheoryOfMe.lean:26:0: 'distributive_four_term_identity' depends on axioms: [propext]
+Build completed successfully (3 jobs).
+
+Final configuration check after declaring the optional library target also exited 0:
+ℹ [2/3] Replayed TheoryOfMe
+info: TheoryOfMe.lean:24:0: 'nominal_polynomial_at_zero_negative' does not depend on any axioms
+info: TheoryOfMe.lean:25:0: 'nominal_polynomial_at_one_positive' does not depend on any axioms
+info: TheoryOfMe.lean:26:0: 'distributive_four_term_identity' depends on axioms: [propext]
+Build completed successfully (3 jobs).
+
+This does not establish that the separate Mathlib target builds. Its attempt and exact import error are recorded in lean_mathlib_attempt_2026-11-29.txt.

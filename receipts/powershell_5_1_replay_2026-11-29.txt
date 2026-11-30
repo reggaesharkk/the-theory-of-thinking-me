@@ -1,0 +1,33 @@
+=== COSMOLOGY PAPER MATHEMATICAL AUDIT (SECTIONS 3, 5, 6) ===
+
+[1] Figure 2 Steady-State Check (t = 40, a=1.2, c=1.0):
+
+  R_star Psi_star Gam_star Pi_proxy             MaxResid
+  ------ -------- -------- --------             --------
+0.832932   0.7352 1.454134 0.612372 7.70595838250898E-08
+
+
+    Verdict: PASS — Smooth monotone approach to bounded steady state (residual < 1e-6)
+
+[2] Figure 3 Closure-Proximity Grid (Pi_proxy = R* * Psi* across (a, c)):
+
+  a   c   R_star Psi_star Pi_proxy
+  -   -   ------ -------- --------
+0.2 0.2 0.302932 0.167949 0.050877
+0.2   1 0.420256 0.583472 0.245208
+0.2 2.5 0.466058 0.795242 0.370629
+1.2 0.2 0.768769 0.338847 0.260495
+1.2   1 0.832932   0.7352 0.612372
+1.2 2.5 0.847925 0.876023 0.742803
+2.5 0.2 0.877921 0.369197 0.324125
+2.5   1 0.913344 0.752749 0.687519
+2.5 2.5 0.921212  0.88475 0.815042
+
+
+    Verdict: PASS — Closure fails in weak coupling (Pi=0.050877) and approaches 1 in strong coupling (Pi=0.815042)
+
+[3] Section 6 Explanatory Depth Equation (dH/dGamma = -q + sK):
+    Regime A (q > sK): dH/dGamma = -0.4  -> Explanatory depth shrinks toward closure
+    Regime B (sK > q): dH/dGamma = +0.1 -> Apparent origin retreats asymptotically
+    Verdict: PASS — Both regimes verified
+EXIT_CODE=0

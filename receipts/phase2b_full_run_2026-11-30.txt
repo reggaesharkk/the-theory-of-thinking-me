@@ -1,0 +1,54 @@
+{
+  "results_path": "D:\\Codex\\theory-of-me-phase2\\repo\\evidence\\phase2b\\full_run\\results.json",
+  "evidence_class": [
+    "NUMERICALLY_REPRODUCED",
+    "EXACT_ARITHMETIC_VERIFIED",
+    "EXPLORATORY"
+  ],
+  "historical": {
+    "state": [
+      0.8329324014724332,
+      0.7352004381969718,
+      1.4541336976638903
+    ],
+    "state_hex": [
+      "0x1.aa761da034a7dp-1",
+      "0x1.786c311c1f297p-1",
+      "0x1.74421b237a5bap+0"
+    ],
+    "rounded": [
+      0.832932,
+      0.7352,
+      1.454134
+    ],
+    "product": 0.6123722665509889,
+    "product_rounded": 0.612372,
+    "residual": 7.705958382508982e-08,
+    "analytic_equilibrium": [
+      0.8329324232287643,
+      0.7352004463381632,
+      1.4541338788577551
+    ],
+    "equilibrium_error_inf": 1.81193864801088e-07
+  },
+  "weak_coupling": {
+    "state": [
+      0.30293186042169823,
+      0.16794913995992672,
+      0.7607005592148994
+    ],
+    "residual": 5.67753312549768e-05,
+    "equilibrium": [
+      0.3030637011294401,
+      0.1680826367585354,
+      0.7609898893715432
+    ],
+    "error_inf": 0.0002893301566437856
+  },
+  "plots": [
+    "constant_input_trajectories.svg",
+    "endogenous_equilibrium_branches.svg",
+    "reconstruction_error_by_budget.svg",
+    "recursive_generation_fidelity.svg"
+  ]
+}

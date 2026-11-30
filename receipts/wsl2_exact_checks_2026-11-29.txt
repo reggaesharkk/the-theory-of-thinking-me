@@ -1,0 +1,2 @@
+{'status': 'EXACT_ARITHMETIC_VERIFIED', 'identity': 'g(cR+d)(aT*Gamma*(1-R)-bR)=-(A R^2+B R+C)', 'nominal_A': '447/400', 'nominal_B': '-3291/4000', 'nominal_C': '-9/100', 'P_0': '-9/100', 'P_1': '819/4000', 'exact_grid_cases': 9}
+EXIT_CODE=0

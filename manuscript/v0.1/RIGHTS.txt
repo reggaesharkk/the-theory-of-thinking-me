@@ -1,0 +1,3 @@
+Copyright © 2026 Prince Upadhyay. All Rights Reserved.
+
+Public availability does not grant an open-source, Creative Commons, or general redistribution license. Third-party materials and dependencies retain their respective rights. Nothing in this statement restricts applicable statutory exceptions or rights granted under existing licenses.

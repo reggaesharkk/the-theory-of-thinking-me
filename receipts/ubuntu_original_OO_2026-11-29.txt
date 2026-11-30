@@ -1,0 +1,24 @@
+=== COSMOLOGY PAPER UBUNTU NUMERICAL AUDIT (SECTIONS 3, 5, 6) ===
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-aarch64-with-glibc2.43 | Python: 3.14.4
+
+[1] Figure 2 Steady-State Check (t = 40, a=1.2, c=1.0):
+    R* = 0.832932 | Psi* = 0.735200 | Gam* = 1.454134 | Pi_proxy = 0.612372 | MaxResid = 7.70595838250898e-08
+    Verdict: PASS — Matches Windows PowerShell bit-for-bit (residual < 1e-6)
+
+[2] Figure 3 Closure-Proximity Grid (Pi_proxy = R* * Psi* across (a, c)):
+    a=0.2, c=0.2 -> R*=0.302932, Psi*=0.167949, Pi_proxy=0.050877
+    a=0.2, c=1.0 -> R*=0.420256, Psi*=0.583472, Pi_proxy=0.245208
+    a=0.2, c=2.5 -> R*=0.466058, Psi*=0.795242, Pi_proxy=0.370629
+    a=1.2, c=0.2 -> R*=0.768769, Psi*=0.338847, Pi_proxy=0.260495
+    a=1.2, c=1.0 -> R*=0.832932, Psi*=0.735200, Pi_proxy=0.612372
+    a=1.2, c=2.5 -> R*=0.847925, Psi*=0.876023, Pi_proxy=0.742803
+    a=2.5, c=0.2 -> R*=0.877921, Psi*=0.369197, Pi_proxy=0.324125
+    a=2.5, c=1.0 -> R*=0.913344, Psi*=0.752749, Pi_proxy=0.687519
+    a=2.5, c=2.5 -> R*=0.921212, Psi*=0.884750, Pi_proxy=0.815042
+    Verdict: PASS — Closure fails in weak coupling (Pi=0.050877) and approaches 1 in strong coupling (Pi=0.815042)
+
+[3] Section 6 Explanatory Depth Equation (dH/dGamma = -q + sK):
+    Regime A (q > sK): dH/dGamma = -0.4 -> Explanatory depth shrinks toward closure
+    Regime B (sK > q): dH/dGamma = +0.1 -> Apparent origin retreats asymptotically
+    Verdict: PASS — Both regimes verified
+EXIT_CODE=0

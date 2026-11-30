@@ -1,0 +1,73 @@
+{
+  "all_eight_svg_files_parse": true,
+  "all_eight_svg_viewboxes_valid": true,
+  "branch_numeric_max_abs_difference": 5.551115123125783e-16,
+  "branch_numeric_shape_equal": true,
+  "branch_numeric_within_1e_12": true,
+  "exact_threshold_certificate_equal": true,
+  "historical_euler_state_hex_equal_windows_wsl2": true,
+  "historical_grid_equal": true,
+  "svg_checks": [
+    {
+      "file": "constant_input_trajectories.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "endogenous_equilibrium_branches.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "reconstruction_error_by_budget.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "recursive_generation_fidelity.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    }
+  ],
+  "windows_environment": {
+    "implementation": "CPython",
+    "machine": "ARM64",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "random_seed": 20261129,
+    "sympy": "1.14.0"
+  },
+  "wsl2_environment": {
+    "implementation": "CPython",
+    "machine": "aarch64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-aarch64-with-glibc2.43",
+    "python": "3.14.4",
+    "random_seed": 20261129,
+    "sympy": "1.14.0"
+  },
+  "wsl2_svg_checks": [
+    {
+      "file": "constant_input_trajectories.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "endogenous_equilibrium_branches.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "reconstruction_error_by_budget.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    },
+    {
+      "file": "recursive_generation_fidelity.svg",
+      "has_viewbox": true,
+      "valid_xml": true
+    }
+  ]
+}
+EXIT_CODE=0

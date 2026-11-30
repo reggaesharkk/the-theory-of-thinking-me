@@ -1,0 +1,379 @@
+{
+  "candidate_family": {
+    "actions": 2,
+    "binary_state_outputs": true,
+    "isomorphism_quotient": "not counted as a separate family size",
+    "labeled_tables": 5832,
+    "reset_state": 0,
+    "state_count": 3
+  },
+  "candidate_search_scope": "All 5,832 labeled candidates are enumerated and grouped by exact transcripts. Ordered class pairs and their candidate pairs are checked until the first verified expansion witness. The search stops at that witness; it does not rank every witness or claim none others exist.",
+  "computational_costs": {
+    "corrected_v2_search_through_first_witness": {
+      "candidate_action_transitions_simulated_for_signatures": 11664,
+      "candidate_group_pairs_checked": 2,
+      "candidate_output_symbols_predicted_for_signatures": 29160,
+      "candidate_pair_table_entry_mismatch_comparisons": 44641044,
+      "candidate_query_traces_simulated_for_signatures": 17496,
+      "candidate_table_pairs_compared": 4960116,
+      "candidate_tables_enumerated_for_signatures": 5832,
+      "rooted_relabelled_candidate_tables_constructed": 3402,
+      "rooted_relabelled_table_entries_constructed": 30618,
+      "selector_rooted_distance_calls": 2,
+      "selector_rooted_relabelings_checked": 4,
+      "selector_rooted_table_entry_comparisons": 36
+    },
+    "corrected_witness_world_query_cost": {
+      "action_transitions": 4,
+      "observed_output_symbols_including_resets": 10,
+      "resets": 6,
+      "worlds": 2
+    },
+    "definition": "Counts are explicit candidate scans, simulated query traces, predicted output and transition symbols, or rooted table-entry comparisons. They exclude interpreter instructions and JSON serialization.",
+    "historical_pair_reconstruction": {
+      "candidate_output_symbols_predicted_for_reconstruction": 27216,
+      "candidate_tables_scanned_for_reconstruction": 11664,
+      "candidate_trace_simulations_for_reconstruction": 19440,
+      "candidate_transitions_simulated_for_reconstruction": 7776,
+      "measured_world_action_transitions": 4,
+      "measured_world_output_symbols_including_resets": 10,
+      "measured_world_resets": 6
+    },
+    "information_partition_replay": {
+      "candidate_output_symbols_predicted": 29160,
+      "candidate_query_traces_simulated": 17496,
+      "candidate_tables_scanned": 5832,
+      "candidate_transitions_simulated": 11664
+    },
+    "validation_metric_calls": {
+      "legacy_v1_distance_calls": 2,
+      "legacy_v1_state_permutations_checked": 12,
+      "legacy_v1_table_entry_and_reset_mismatch_checks": 120,
+      "rooted_v2_distance_calls_for_historical_pair_and_witness": 4,
+      "rooted_v2_state_permutations_checked": 8,
+      "rooted_v2_table_entry_mismatch_checks": 72
+    }
+  },
+  "distance_v1_legacy": {
+    "definition": "minimum output/transition mismatches plus reset mismatch over all state permutations, divided by 3n+1",
+    "historical_pair": {
+      "C_U": {
+        "outputs": [
+          0,
+          1,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_V": {
+        "outputs": [
+          1,
+          0,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "D_CU_CV_exact": "3/10",
+      "D_U_V_exact": "2/10",
+      "U": {
+        "outputs": [
+          0,
+          1,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "V": {
+        "outputs": [
+          1,
+          1,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expansion_ratio": "3/2"
+    }
+  },
+  "distance_v2_rooted": {
+    "definition": "minimum output/transition mismatches over permutations fixing the reset state, divided by 3n",
+    "legacy_pair_replay": {
+      "C_U": {
+        "outputs": [
+          0,
+          1,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_V": {
+        "outputs": [
+          1,
+          0,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "D_CU_CV_exact": "3/9",
+      "D_U_V_exact": "4/9",
+      "U": {
+        "outputs": [
+          0,
+          1,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "V": {
+        "outputs": [
+          1,
+          1,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "legacy_expansion_does_not_transfer": true
+    },
+    "new_exhaustive_witness": {
+      "C_U": {
+        "outputs": [
+          0,
+          0,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_V": {
+        "outputs": [
+          0,
+          1,
+          0
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "D_CU_CV_exact": "2/9",
+      "D_U_V_exact": "1/9",
+      "U": {
+        "outputs": [
+          0,
+          0,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "V": {
+        "outputs": [
+          0,
+          0,
+          1
+        ],
+        "reset_state": 0,
+        "transitions": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "distinct_observation_signatures": true,
+      "expansion_ratio": "2/1"
+    }
+  },
+  "evidence_class": "EXACT_FINITE_WITNESS",
+  "information_accounting": {
+    "U_posterior_candidate_count": 1458,
+    "U_self_information_bits": 2.0,
+    "V_posterior_candidate_count": 486,
+    "V_self_information_bits": 3.584962500721156,
+    "expected_information_gain_bits": 2.792481250360577,
+    "expected_posterior_entropy_bits": 9.71729375396636,
+    "meaning": "Finite-family information accounting only; no general mutual-information or consciousness claim.",
+    "number_of_transcript_signatures": 8,
+    "prior": "uniform over 5832 labeled tables",
+    "prior_entropy_bits": 12.509775004326936
+  },
+  "limitations": [
+    "The root-preserving table metric is a metric only after quotienting by rooted state isomorphism; on labeled tables it is a pseudometric.",
+    "This finite counterexample concerns this selector, query budget, machine family, and table distance.",
+    "It does not establish or refute contraction for other metrics or selectors."
+  ],
+  "machine_semantics": "Moore: output is attached to each state, including reset",
+  "query_budget": {
+    "candidate_consistency_evaluations_per_pair": 11664,
+    "output_symbols_per_world_including_each_reset": 5,
+    "queries_per_world": [
+      [],
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "query_count_per_world": 3,
+    "resets_per_world": 3,
+    "transitions_per_world": 2
+  },
+  "selector": "lexicographically first candidate consistent with all declared reset observations"
+}

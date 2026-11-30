@@ -1,0 +1,4 @@
+'nominal_polynomial_at_zero_negative' does not depend on any axioms
+'nominal_polynomial_at_one_positive' does not depend on any axioms
+'distributive_four_term_identity' depends on axioms: [propext]
+EXIT_CODE=0

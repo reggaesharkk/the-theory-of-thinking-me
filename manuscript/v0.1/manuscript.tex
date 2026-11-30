@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,graphicx,xcolor,enumitem,hyperref,fancyhdr,placeins}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{172B3D}\definecolor{accent}{HTML}{226D86}\definecolor{muted}{HTML}{536575}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={The Theory of Me: Mathematical Foundations of Self-Modeling, Emergence and Recursive Reconstruction},pdfauthor={Prince Upadhyay},pdfsubject={Preprint v0.1; reserved DOI 10.5281/zenodo.24688720},pdfkeywords={self-modeling, nonlinear dynamics, recursive reconstruction, formal verification, 10.5281/zenodo.24688720}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted} THE THEORY OF ME}\fancyhead[R]{\small\color{muted} Research manuscript v0.1}\fancyfoot[L]{\small\color{muted} Preprint v0.1 \quad | \quad Not peer reviewed}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlist{nosep,leftmargin=*}\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}{https://github.com/reggaesharkk/the-theory-of-thinking-me}
+\newcommand{\rev}{fa89376e39182a696d4b39f1c6fdf218fa17e499}
+\newcommand{\doi}{10.5281/zenodo.24688720}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\D}{\mathcal{D}}\newcommand{\E}{\mathcal{E}}
+\begin{document}
+{\color{accent}\small\bfseries INDEPENDENT RESEARCH \hfill FOUNDATIONAL MANUSCRIPT SERIES}\par\vspace{8mm}
+{\fontsize{34}{39}\selectfont\bfseries\color{ink} The Theory of Me\par}
+\vspace{2mm}{\LARGE Mathematical Foundations of Self-Modeling, Emergence and Recursive Reconstruction\par}
+\vspace{5mm}{\large Prince Upadhyay}\par
+Independent Research, India \quad | \quad \href{https://orcid.org/0009-0002-1170-4487}{ORCID 0009-0002-1170-4487}\par
+Version 0.1 \quad | \quad Preprint; not peer reviewed\par
+\href{\repo}{Research repository} \quad | \quad \href{\repo/tree/\rev}{Pinned evidence revision}\par
+\vspace{3mm}\hrule\vspace{3mm}
+\textbf{Abstract.} A recursive information--consciousness cosmology motivates a narrower question: under what mathematical and observational conditions can a system model and reconstruct its generating process? We study this question at two deliberately distinct levels. First, a positive three-state nonlinear model for reconstruction capacity, self-modeling organization and self-relevant information admits a unique globally asymptotically stable equilibrium under constant positive technological input. Bounded input converging to a constant yields convergence to the corresponding equilibrium. An endogenous technological-feedback extension exhibits a nondegenerate saddle-node for a fixed rational parameter set, with critical gain ratio in $[1.34048154236,1.34048154237]$. An analytic Schur-complement and Perron argument classifies the full Jacobian; exact rational certificates isolate the fold. Second, a finite observation model establishes that consistent deterministic reconstruction is idempotent without necessarily being faithful, and that indistinguishable targets impose a metric error lower bound. Exhaustive enumeration of 5,832 labeled three-state Moore tables gives 1,054 observation classes for all reset strings through length four and a worst observation-consistent minimax radius of $6/9$ under rooted table distance. A separate replay reproduces the stationary polynomial, root counts and finite class statistics. The research record contains 21 Lean-checked supporting declarations and cross-platform regression evidence. An observer prototype uses forecasts of its own memory to select queries, but has not met the source self-modeling proposal's empirical requirements. These are results about specified mathematical and computational models, not demonstrations of consciousness or physical cosmological closure.\par
+\textbf{Keywords:} cooperative systems; saddle-node bifurcation; self-modeling; causal identifiability; finite automata; minimax reconstruction; formal verification.\par
+\vspace{3mm}\textbf{Status.} Preprint; not peer reviewed. Version-specific DOI reserved: \href{https://doi.org/\doi}{\doi}. Copyright © 2026 Prince Upadhyay. All Rights Reserved. Public availability does not grant an open-source, Creative Commons, or general redistribution license, subject to applicable statutory exceptions and existing third-party licenses.\par
+\vspace{2mm}\textbf{Central distinction.} A fixed point of a reconstruction procedure can be wrong. Faithful recovery requires information that distinguishes the target, not just recursive consistency.
+\section{Motivation and scope}
+The original cosmology \cite{cosmo} proposes a recursive sequence
+\[
+ U\longrightarrow\Psi\longrightarrow\Gamma\longrightarrow R\longrightarrow C(U),
+ \qquad C(U^*)=U^*\;?
+\]
+Here $U$ is a system containing observers and $C$ denotes a proposed reconstruction or generation operation. The operational companion \cite{psi} extracts a falsifiable behavioral construct from the speculative framework, while Book IV \cite{book} separates representation, simulation and physical causal reproduction. The present manuscript makes progress on mathematical dynamics and finite reconstruction without presupposing the physical conjecture. It consolidates the Phase II and II-B records at the pinned repository revision \cite{repo} rather than replacing the original manuscripts.
+
+The questions are (i) when a model of reconstruction capacity converges, (ii) whether endogenous feedback permits self-sustaining positive equilibria, and (iii) what information is necessary for an observer to recover the rules of a finite world. The ODE and the finite reconstruction experiment are separate constructions; there is no proven map from an empirically measured self-modeling score to the ODE variable $\Psi$.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Symbol & Domain & Interpretation in the original framework\\\midrule
+$R$ & $[0,1]$ & Recursive reconstruction capacity\\
+$\Psi$ & $[0,1]$ & Self-modeling organization (latent model coordinate)\\
+$\Gamma$ & $[0,\infty)$ & Self-relevant information accumulation\\
+$T$ & $[0,\infty)$ & Dimensionless technological reconstruction factor\\
+$\Pi$ & $[0,1]$ & Proposed origin-closure proximity $1-D(U,C(U))$\\
+$H$ & $[0,\infty)$ & Remaining explanatory depth; not a state in the ODE below\\\bottomrule
+\end{tabularx}\caption{Notation inherited from the foundational cosmology. These quantities are not measured physical constants.}\end{table}
+\FloatBarrier
+
+The original numerical proxy $R\Psi$ is not $\Pi$ unless a separate equivalence has been proved. Similarly, the original explanatory-depth relation $dH/d\Gamma=-q+sK$ only determines a local derivative sign under specified values; a negative constant derivative does not by itself establish asymptotic convergence of nonnegative $H$.
+
+\section{Constant-input dynamics}
+Let $a,b,c,d,e,f,g>0$ and $T>0$ be constant. On $\D=[0,1]^2\times[0,\infty)$ consider
+\begin{equation}\label{ode}
+\begin{aligned}
+\dot R&=aT\Gamma(1-R)-bR,\\
+\dot\Psi&=cR(1-\Psi)-d\Psi,\\
+\dot\Gamma&=e\Psi+fT-g\Gamma.
+\end{aligned}
+\end{equation}
+\begin{theorem}[Invariance and boundedness]\label{bounded}
+Every solution of \eqref{ode} with initial condition in $\D$ exists uniquely for all forward time, stays in $\D$, and satisfies
+\begin{equation}\label{infobound}
+\Gamma(t)\le \Gamma(0)e^{-gt}+\frac{e+fT}{g}(1-e^{-gt}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The vector field is polynomial and locally Lipschitz. At $R=0,1$ the first component is respectively nonnegative and strictly negative; the analogous signs hold for $\Psi=0,1$. At $\Gamma=0$ the last component is nonnegative. For $M\ge\max(\Gamma(0),(e+fT)/g)$ the last component at $\Gamma=M$ is nonpositive. The inward-pointing conditions give an invariant compact box and hence global forward continuation. Multiplying $\dot\Gamma+g\Gamma\le e+fT$ by the integrating factor gives \eqref{infobound}.
+\end{proof}
+\begin{theorem}[Equilibrium and global asymptotic stability]\label{gas}
+Under these assumptions, there is exactly one equilibrium $E(T)$ in $\D$. It lies in the interior and attracts every admissible trajectory; it is locally exponentially stable.
+\end{theorem}
+\begin{proof}
+The second and third equations at equilibrium yield
+\begin{equation}\label{eq:coords}
+\Psi^*=\frac{cR^*}{cR^*+d},\qquad \Gamma^*=\frac{e\Psi^*+fT}{g}.
+\end{equation}
+Substitution in the first equation and multiplication by $g(cR^*+d)>0$ reduce it to $P(R^*)=0$, with
+\begin{equation}\label{poly}
+\begin{aligned}
+P(r)&=A(T)r^2+B(T)r+C(T),\\
+A(T)&=c[gb+aT(e+fT)],\\
+B(T)&=gbd-aT[c(e+fT)-dfT],\\
+C(T)&=-afdT^2.
+\end{aligned}
+\end{equation}
+Since $A>0>C$, the roots have opposite signs, and $P(0)<0<P(1)=gb(c+d)$. Thus the positive root is unique in $(0,1)$; \eqref{eq:coords} gives the remaining coordinates.
+
+For convergence, the vector field is cooperative on $\D$ because all off-diagonal Jacobian entries are nonnegative. The origin is a subsolution and the upper corner $(1,1,M)$ of the invariant box is a supersolution. The order-preserving flow, denoted by $\phi_t$, implies the respective trajectories from those corners are increasing and decreasing componentwise. Each has a bounded limit; continuity and the semigroup identity $\phi_s(\lim_{t\to\infty}\phi_t(x))=\lim_{t\to\infty}\phi_{s+t}(x)$ imply each limit is an equilibrium. Uniqueness squeezes every trajectory to $E(T)$.
+
+For local stability put $u=b+aT\Gamma^*$, $v=cR^*+d$, $p=aT(1-R^*)$, $z=c(1-\Psi^*)$. The Jacobian is
+\[
+ A_3=\begin{pmatrix}-u&0&p\\z&-v&0\\0&e&-g\end{pmatrix},
+ \quad \det(\lambda I-A_3)=(\lambda+u)(\lambda+v)(\lambda+g)-pze.
+\]
+The equilibrium identities give
+\begin{equation}\label{loop}
+ \frac{pze}{uvg}=(1-R^*)(1-\Psi^*)\frac{e\Psi^*}{e\Psi^*+fT}<1.
+\end{equation}
+For $\operatorname{Re}\lambda\ge0$, the modulus of the product is at least $uvg$, contradicting the characteristic equation. Hence $A_3$ is Hurwitz. Local exponential stability combined with global attraction yields global asymptotic stability relative to $\D$.
+\end{proof}
+\paragraph{Sensitivity and limits.} Define $G(r)=(ecr/(cr+d)+fT)/g$ and $F(r)=aTG(r)(1-r)-br$. Since $g(cr+d)F(r)=-P(r)$, $F_r(R^*)<0$. Implicit differentiation gives the sign of each equilibrium parameter response: $a,c,e,f,T$ strictly increase all three equilibrium coordinates and $R^*\Psi^*$; $b,d,g$ strictly decrease them. In particular, joint $a,c\to\infty$ gives $R^*\Psi^*\to1$, but only as a proxy. At low input,
+\begin{equation}\label{asym}
+R^*\sim\frac{af}{bg}T^2,\quad \Psi^*\sim\frac{caf}{bdg}T^2,\quad \Gamma^*\sim\frac{f}{g}T,
+\end{equation}
+from the small positive root of \eqref{poly}. These asymptotics imply $R^*\Psi^*=O(T^4)$ as $T\downarrow0$. Zero input has the unique equilibrium $(0,0,0)$ and the triangular decay cascade converges to it.
+
+A sufficient (not necessary) global weighted-norm contraction condition is $aceT<bdg$: choose positive weights $w_R,w_\Psi,w_\Gamma$ with $aT w_\Gamma/w_R<b$, $cw_R/w_\Psi<d$, and $ew_\Psi/w_\Gamma<g$. The weighted infinity logarithmic norm is then strictly negative on the invariant domain. This sufficient condition fails at the nominal parameters and is not used in Theorem~\ref{gas}. Full details are in the \src{docs/CONSTANT_INPUT_THEOREMS.md}{constant-input theorem record} and \src{proofs/CONSTANT_INPUT_PROOFS.md}{sensitivity proof}.
+\begin{figure}[ht]\centering\includegraphics[width=.92\linewidth]{trajectories.pdf}\caption{Illustrative Euler trajectory generated from \eqref{ode}, nominal coefficients, $T=1$, initial state $(0.01,0.01,0.01)$, step $0.01$, 4,000 steps. This is a numerical illustration of the stated model, not an empirical observation.}\label{fig:traj}\end{figure}
+\section{Bounded time-dependent input}
+\begin{theorem}[Comparison and limiting input]\label{time}
+Let $T(t)$ be continuous, nonnegative and bounded by $\overline T$. For admissible initial conditions the solution is global and invariant, and \eqref{infobound} holds with $T$ replaced by $\overline T$. Ordered inputs and ordered initial states yield ordered trajectories. Writing $T_-=\liminf T(t)$ and $T_+=\limsup T(t)$, one has componentwise
+\begin{equation}
+ E(T_-)\le\liminf_{t\to\infty}x(t)\le\limsup_{t\to\infty}x(t)\le E(T_+).
+\end{equation}
+Consequently $T(t)\to T_\infty$ implies $x(t)\to E(T_\infty)$, including $T_\infty=0$.
+\end{theorem}
+\begin{proof}
+The boundary argument is unchanged, and the scalar comparison bound uses $\overline T$. The state Jacobian remains Metzler; the input derivatives $a\Gamma(1-R)$ and $f$ are nonnegative. Monotone input comparison follows. For every $\varepsilon>0$, after some finite time the input lies between $\max(0,T_--\varepsilon)$ and $T_++\varepsilon$. Compare with autonomous systems from the same state at that time; each converges by Theorem~\ref{gas} or the zero-input cascade. Continuity of the equilibrium map follows from the quadratic root formula at positive input and \eqref{asym} at zero. Taking the limits then $\varepsilon\downarrow0$ proves the bounds.
+\end{proof}
+For two trajectories in a common box with information ceiling $M=\max(\Gamma_1(0),\Gamma_2(0),(e+f\overline T)/g)$, let $L=\max(b+a\overline T(M+1),2c+d,e+g)$ and $G=\max(aM,f)$. Row sums and the input derivatives bound the vector-field difference, giving
+\begin{align}\label{gronwall}
+\|x_1(t)-x_2(t)\|_\infty &\le e^{Lt}\|x_1(0)-x_2(0)\|_\infty\notag\\
+&\quad+G\int_0^t e^{L(t-s)}|T_1(s)-T_2(s)|\,ds.
+\end{align}
+This finite-horizon estimate is not a stable gain. Under the stronger weighted contraction condition with $\overline T$, a decaying bound is available instead. Arbitrary oscillatory input does not imply convergence to a constant equilibrium. See the \src{docs/VARIABLE_INPUT_THEOREMS.md}{variable-input theorem record}.
+\section{Endogenous feedback and emergence}
+The four-state system below is a candidate extension of \eqref{ode}, not a physical law derived from the foundational manuscript.
+\begin{equation}\label{endo}
+ \dot T=\alpha R\Psi(1-T/T_{\max})-\beta T+u(t),
+\end{equation}
+where $\alpha,\beta,T_{\max}>0$. A continuous forcing satisfying $0\le u(t)\le\beta T_{\max}$ preserves $0\le T\le T_{\max}$, by the signs at both faces. The remaining state bounds hold as before. We henceforth set $u(t)=0$. The origin is an equilibrium for all parameter choices; its triangular Jacobian has diagonal $(-b,-d,-g,-\beta)$ and is Hurwitz. Extinction is always locally exponentially stable.
+
+Use the nominal rational values
+\begin{equation}\label{nominal}
+(a,b,c,d,e,f,g,T_{\max},\beta)=\left(\frac65,\frac7{20},1,\frac3{10},\frac{11}{20},\frac14,\frac9{20},1,\frac7{20}\right).
+\end{equation}
+For fixed $0<T<T_{\max}$ let $x(T)=E(T)$ be the fast equilibrium. Define
+\begin{equation}\label{reduced}
+ q(T)=R^*(T)\Psi^*(T)(1-T/T_{\max}),\quad k=\alpha/\beta,\quad k(T)=\frac{T}{q(T)}.
+\end{equation}
+Positive equilibria are exactly the roots of $h(T,k)=\beta[kq(T)-T]=0$. At both endpoints $k(T)\to\infty$: at zero by \eqref{asym}, at the ceiling by the factor $1-T/T_{\max}$.
+\begin{proposition}[Certified nominal equilibrium threshold]\label{threshold}
+For \eqref{nominal}, the branch $k(T)$ has exactly one stationary point on $(0,1)$, a strict global minimum. Its isolating intervals are
+\begin{align*}
+ T_c&\in[0.2290853819477,0.2290853819478],\\
+ k_c&\in[1.34048154236,1.34048154237],\\
+ \alpha_c&\in[0.469168539826,0.4691685398295].
+\end{align*}
+There are zero, one, or two positive equilibria according as $k<k_c$, $k=k_c$, or $k>k_c$; extinction is counted separately.
+\end{proposition}
+\begin{proof}
+Differentiate $P(T,R(T))=0$ to obtain $R'=-P_T/P_R$ (the physical root is simple). With $T_{\max}=c=1$ and $d=3/10$, $k=T(R+d)/(R^2(1-T))$. Clear the denominators in $(\log k)'=1/T+cR'/(cR+d)-2R'/R+1/(1-T)$ and eliminate $R$ using a resultant. Removing the endpoint factor produces the primitive stationary polynomial
+\begin{equation}\label{stat}
+\begin{aligned}
+S_7(T)={}&10816000T^7+98176000T^6+233285440T^5\\
+&+29572320T^4-116782696T^3+31203900T^2\\
+&+101871T-500094.
+\end{aligned}
+\end{equation}
+The exact Sturm count is one on $(0,1)$ and one on the stated interval for $T_c$. The source certificate checks opposite physical-branch derivative signs at its endpoints, excludes singular denominators, and encloses the corresponding $k_c$ using the monotone physical root. The separate threshold polynomial is supplied in Appendix~\ref{app:poly}. Since the endpoint limits diverge and there is exactly one stationary point, the branch decreases then increases strictly. This proves the branch count. The full rational elimination and branch-association certificate are in \cite{threshold}; a separate replay included with this manuscript independently reproduces the stationary polynomial and the stated Sturm counts, not every interval propagation step.
+\end{proof}
+\subsection{Full-system stability: a Schur--Perron criterion}
+At an interior positive equilibrium write the four-dimensional Jacobian in block form (the fast block is $A_3$ from Theorem~\ref{gas}):
+\[
+J=\begin{pmatrix}A_3&v_T\\w^\top&\delta\end{pmatrix},\quad
+v_T=\begin{pmatrix}a\Gamma(1-R)\\0\\f\end{pmatrix},\quad
+w^\top=\begin{pmatrix}\alpha\Psi(1-T/T_{\max})&\alpha R(1-T/T_{\max})&0\end{pmatrix},
+\]
+where $\delta=-\beta-\alpha R\Psi/T_{\max}$. Equilibrium values are understood in these expressions. The full matrix is irreducible Metzler under the strictly positive, interior assumptions. The fast block is Hurwitz by \eqref{loop}. Its resolvent $(\lambda I-A_3)^{-1}$ is entrywise nonnegative for real $\lambda\ge0$; equivalently $-A_3$ is a nonsingular M-matrix.
+\begin{theorem}[Full-system branch stability]\label{schur}
+At any such positive equilibrium define $S=\delta-w^\top A_3^{-1}v_T$. Then $S=-\beta q(T)k'(T)$. If $S<0$, $J$ is Hurwitz; if $S>0$, $J$ has a positive real eigenvalue; if $S=0$, zero is a simple eigenvalue and every other eigenvalue has negative real part.
+\end{theorem}
+\begin{proof}
+The implicit function theorem yields $x'(T)=-A_3^{-1}v_T$. Differentiating the reduced fourth rate along the fast-equilibrium curve gives
+\[
+ S=h_T=\beta(kq'-1)=-\beta qk',
+\]
+where $k=T/q$ at equilibrium. For real $\lambda\ge0$, block determinant elimination reduces the eigenvalue equation to
+\[
+ g_0(\lambda)=\lambda-\delta-w^\top(\lambda I-A_3)^{-1}v_T=0.
+\]
+Nonnegative resolvents imply $g_0'(\lambda)=1+w^\top(\lambda I-A_3)^{-2}v_T\ge1$. Also $g_0(0)=-S$ and $g_0(\lambda)\to\infty$. The real nonnegative roots are therefore absent, positive and unique, or zero according to the three cases. Irreducible Metzler matrices have a simple real dominant eigenvalue and strict real-part separation from other eigenvalues (apply Perron--Frobenius after a sufficiently large diagonal shift). This identifies the spectral abscissa in each case and gives the asserted strict stability of the remaining modes at zero. In the unstable case no count of all unstable eigenvalues follows merely from this argument.
+\end{proof}
+\begin{theorem}[Nominal nondegenerate saddle-node]\label{fold}
+For \eqref{nominal}, the critical positive equilibrium in Proposition~\ref{threshold} is a nondegenerate saddle-node of the autonomous four-state model, with a one-dimensional center direction and strictly stable transverse modes.
+\end{theorem}
+\begin{proof}
+At $T_c$, $k'=0$ and Theorem~\ref{schur} gives a simple dominant zero. The rational interval certificate \cite{threshold} encloses the derivatives as
+\begin{align*}
+ k''(T_c)&\in[43.2843,43.2844],\\
+ \beta q(T_c)&\in[59/1000,8/125],\\
+ -\beta q(T_c)k''(T_c)&\in[-14/5,-5/2].
+\end{align*}
+These are exact rational bounds from second-order differentiation of the physical quadratic root and interval propagation, with rational square-root bounds and denominator checks. Since $h(T,k(T))=0$, differentiating twice at $k'=0$ gives $h_k=\beta q>0$ and $h_{TT}=-h_k k''<0$. A right null vector is $r=(x'(T_c),1)$ and a left null vector is $\ell^\top=(-w^\top A_3^{-1},1)$. The full vector field $F$ satisfies $\ell^\top F_k=h_k$ and $\ell^\top D^2F[r,r]=h_{TT}$: differentiation along the fast-equilibrium curve contributes an $\ell^\top J$ term that vanishes. Both coefficients are nonzero; left/right normalization by their nonzero pairing does not change this. These are the parameter transversality and quadratic nondegeneracy conditions of the saddle-node theorem. The other modes are strictly stable by Theorem~\ref{schur}. Thus the fold is not inferred from numerical spectra or square-freeness alone.
+\end{proof}
+\begin{corollary}[Local bistability and below-threshold extinction]
+For the nominal autonomous model, below $k_c$ every admissible trajectory converges to extinction. Above $k_c$, extinction and the upper positive branch are locally exponentially stable, while the lower positive branch is unstable.
+\end{corollary}
+\begin{proof}
+Below threshold the origin is the only physical equilibrium: if $T=0$ the fast equilibrium is zero; otherwise any positive equilibrium satisfies \eqref{reduced}, and the upper face $T=T_{\max}$ is not stationary. A sufficiently large upper corner $(1,1,M,T_{\max})$ is a supersolution. The invariant, cooperative system squeezes every trajectory between the origin and the decreasing upper trajectory whose limit is an equilibrium. Above threshold, the lower branch has $k'<0$ and upper branch $k'>0$; apply Theorem~\ref{schur} and the origin's Hurwitz property.
+\end{proof}
+\begin{figure}[ht]\centering\includegraphics[width=.94\linewidth]{bifurcation.pdf}\caption{Equilibrium branches computed from the analytic root formula for the nominal model. Stability labels follow the Schur--Perron proof, not floating-point eigenvalue signs. The stable zero branch persists for all positive gain ratios. The dashed branch is unstable; the exact fold lies at $k_c\approx1.34048$. This figure is an illustrative numerical rendering of the certified structure.}\label{fig:bif}\end{figure}
+The gain threshold therefore governs existence of nonzero steady states, not guaranteed emergence from every initial condition. Neither the location of the basin boundary, global behavior above threshold, nor physical self-sustaining intelligence is established. The single-fold count is nominal; the local sign criterion has the broader hypotheses stated in Theorem~\ref{schur}. See the \src{docs/BIFURCATION_AND_STABILITY_AUDIT.md}{full stability audit}.
+
+\section{Finite-world reconstruction and its limits}
+A different, operational construction replaces the speculative cosmological operator by an explicit finite rule. Let $\mathcal H$ be a hypothesis family of deterministic worlds, $B$ a fixed observation budget, and $O_B:\mathcal H\to\mathcal Y$ the complete observation map. A deterministic selector $s$ assigns a candidate to each attainable observation transcript. Define
+\begin{equation}\label{operator}
+ C_B(U)=s(O_B(U)),\qquad \Pi_B(U)=1-D(U,C_B(U)),
+\end{equation}
+for a predeclared normalized metric or pseudometric $D$ on $\mathcal H$. The second quantity is a finite-world fidelity measure, not an identification of the original $R\Psi$ proxy with cosmological closure.
+\begin{theorem}[Consistency implies idempotence]\label{idemp}
+If $s$ is consistent on every attainable transcript, so that $O_B(s(y))=y$, then $O_B(C_B(U))=O_B(U)$ and $C_B(C_B(U))=C_B(U)$. There is exactly one selected fixed-point representative per attainable transcript.
+\end{theorem}
+\begin{proof}
+Substitute the consistency identity into \eqref{operator}. Applying $s$ to both equal transcripts proves idempotence. In each class $\E_y=\{U:O_B(U)=y\}$, the selector maps all members to $s(y)\in\E_y$. Hence $s(y)$ is fixed, and any fixed point in that class equals $s(y)$.
+\end{proof}
+The fixed-point property alone permits nonzero, potentially large errors on unobserved rules. Repeated applications of the same deterministic consistent operator cannot repair the initial reconstruction error: for every $n\ge1$, $C_B^n(U)=C_B(U)$. Improving fidelity requires changed information, selection rules or some independently justified restriction on the target class.
+\begin{theorem}[Indistinguishable-target lower bound]\label{obstruction}
+Let $D$ be a pseudometric and $O_B(U)=O_B(V)$. A deterministic transcript-only estimator returns a common output $W$ in the same space, so
+\begin{equation}\label{half}
+ \begin{gathered}
+\max\{D(U,W),D(V,W)\}\\
+\ge \frac{D(U,V)}{2}
+\end{gathered}
+\end{equation}
+The analogous lower bound holds for the maximum of the two expected errors of a randomized estimator whose random tape is target-independent and which uses only that observation transcript.
+\end{theorem}
+\begin{proof}
+The two targets produce the same estimator input and therefore the same deterministic output $W$. By the triangle inequality $D(U,V)\le D(U,W)+D(V,W)$, proving \eqref{half}. For randomization couple the estimates using the same target-independent random tape, apply the inequality pointwise, then take expectations. Consistency is not needed for this bound.
+\end{proof}
+For a finite observation class define its diameter and \emph{observation-consistent} minimax radius by
+\begin{equation}\label{radius}
+\begin{aligned}
+ \operatorname{diam}(\E_y)&=\max_{U,V\in\E_y}D(U,V),\\
+ \rho_{\rm con}(\E_y)&=\min_{W\in\E_y}\max_{U\in\E_y}D(U,W).
+\end{aligned}
+\end{equation}
+A diameter-attaining pair gives $\rho_{\rm con}\ge\operatorname{diam}/2$. The restriction $W\in\E_y$ matters: the exact radius computed below is for deterministic consistent reconstructions, not necessarily the optimum for unrestricted or randomized estimators. The half-diameter bound remains valid for unrestricted estimators in the same pseudometric space. The source formalizes the generic lower bound and idempotence in Lean \cite{ledger}.
+
+\subsection{Concrete machine family and observation budget}
+A world is a rooted three-state deterministic Moore machine with state set $\{0,1,2\}$, actions $\{0,1\}$, transition function $\tau:\{0,1,2\}\times\{0,1\}\to\{0,1,2\}$, output $o:\{0,1,2\}\to\{0,1\}$ and reset state 0. There are $3^6 2^3=5,832$ labeled rule tables, including unreachable and behaviorally nonminimal states. This is not a count of distinct rooted isomorphism classes. The observed trace for an action sequence contains the initial reset output and each subsequent output. The budget fixes reset strings; it is not an arbitrary adaptive intervention scheme.
+
+For a root-preserving permutation $\pi$ of states, let $H_\pi(U,V)$ count output and transition mismatches after relabeling. The corrected rooted distance is
+\begin{equation}\label{distance}
+ D_2(U,V)=\min_{\pi:\pi(0)=0}\frac{H_\pi(U,V)}{9}.
+\end{equation}
+The finite relabeling group acts by isometries on table Hamming distance; minimizing over the orbit gives a pseudometric on labeled tables and a metric on rooted-isomorphism classes. In particular, composing minimizing relabelings and applying the Hamming triangle inequality proves the quotient triangle inequality. Distance zero identifies isomorphic rooted machines, not necessarily identical labels.
+
+The historical Phase II distance instead allowed every permutation with a reset-mismatch penalty and divided by ten. It is retained as $D_1$ for replay. Under $D_1$ the original expansion witness changes $2/10$ to $3/10$; that same pair under $D_2$ changes $4/9$ to $3/9$ and is not an expansion. A separate exact rooted-v2 witness gives $1/9\to2/9$ for the budget consisting of the empty string and each one-action string. Thus the particular lexicographic consistent selector is not nonexpansive under either metric (with distinct witnesses), let alone a contraction. Exact machine definitions and transcripts are available in \cite{operator}; the search stopped at the first verified rooted witness, not a maximum-expansion calculation.
+
+\subsection{Exhaustive finite enumeration}
+The algorithm enumerates all 5,832 tables, partitions by complete transcript, and computes the pairwise minimum of the two rooted Hamming distances within each class (identity and swap of the two nonreset states). The largest eccentricity yields the diameter, the smallest eccentricity yields the consistent minimax radius, and the first table's eccentricity gives the lexicographic selector's worst error for that class. All computations use integer mismatch counts divided by nine.
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Max. length & Queries & Actions & Symbols & Classes & Max. diam. & Max. $\rho_{\rm con}$\\\midrule
+0 & 1 & 0 & 1 & 2 & $8/9$ & $7/9$\\
+1 & 3 & 2 & 5 & 8 & $8/9$ & $7/9$\\
+2 & 7 & 10 & 17 & 116 & $8/9$ & $6/9$\\
+4 & 31 & 98 & 129 & 1,054 & $8/9$ & $6/9$\\\bottomrule
+\end{tabular}\caption{Exact finite-family bounds for every binary reset string through the declared action length. Symbols include reset outputs. The maximum is over observation classes; reconstruction centers in the final column must be consistent with their class. Repository results \cite{finite} independently reproduced by the accompanying replay.}\label{tab:finite}\end{table}
+Of the 1,054 transcript classes at length four, 1,028 have diameter zero (identified up to rooted isomorphism). This is a class count, not a percentage of identifiable targets. Some classes still have large diameter, and the largest contains 1,188 labeled tables. The fixed lexicographic selector's maximum error is $8/9$ for each budget. Even at length four, the half-diameter theorem supplies a worst-case lower bound of $4/9$ for any estimator in the same pseudometric space; the sharper $6/9$ value is for observation-consistent deterministic estimators. Unlimited post-observation compute cannot resolve indistinguishability without additional assumptions or data.
+
+This provides a precise instance of the original cosmology's information-loss concern. It does not constrain arbitrary physical systems or prove any general impossibility of cosmological reconstruction.
+
+\section{Operational self-modeling: development evidence}
+The independent $\Psi$ proposal \cite{psi} defines a controlled difference between self-referential information and matched non-self-referential information, not ordinary task capability. Its four falsification criteria are substantive: a candidate metric fails if the advantage disappears after matching task difficulty and information content, is fully explained by capability or scale, fails across independently constructed variants, or is reproduced by an architecture verified not to represent its prior state. The source proposal reports no results.
+
+The Phase II-B finite observer predicts its own FIFO memory eviction, retained query set and posterior candidate count, and routes those predictions into acquisition decisions. One development target was evaluated with six queries, three-query memory and an 18-action-transition cap, with an active-identification ablation, sham and privileged oracle. Forecasts change acquisition order and receive independent replay scoring. The result is development feasibility only: computation is unmatched, there is one target, no independently replicated self-versus-peer behavioral contrast, and no architecture-verified non-self-modeling control. It is not a qualifying $\Psi$ measurement. Neither the existing DesignLab experiment nor its frozen analysis is changed by this work.
+
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}\toprule
+Source requirement & Remaining gate\\\midrule
+Equivalent task and information & Match length, information, structure and difficulty; independently validate pairing.\\
+Capability and scale & Sample multiple systems and fix covariate adjustment prospectively.\\
+Self-state dependence & Verify architecture and test immediate-input pattern completion alternatives.\\
+Independent variants & Freeze independent task variants and replicate across targets.\\
+No outcome-driven analysis & Freeze observer, controls, budget, estimator, stopping and exclusions before confirmatory outcomes.\\\bottomrule
+\end{tabularx}\caption{Condensed traceability matrix from the \src{docs/PSI_REQUIREMENTS_TRACEABILITY.md}{source-to-implementation audit}. No confirmatory effect is reported.}\end{table}
+\section{Computational and formal evidence}
+The original Windows PowerShell 5.1 and Ubuntu WSL2 ARM64 runs used explicit Euler, step $0.01$, initial state $(0.01,0.01,0.01)$ and 4,000 steps. The nominal recorded terminal state $(R,\Psi,\Gamma)=(0.832932,0.735200,1.454134)$ has product proxy $0.612372$ and maximum absolute vector-field residual $7.70595838250898\times10^{-8}$. All nine historical grid entries reproduce to six decimals; later platform comparison records identical raw Euler bit patterns on Windows and WSL2. A finite-time terminal value is not an exact equilibrium (notably at weak coupling), and a small residual is not an error certificate without a suitable bound. The historical Python script uses removable assertions; its optimized PASS text alone is not verification.
+
+The pinned Phase II-B audit \cite{audit} reports 5 foundation, 15 Phase II and 25 Phase II-B tests, i.e. 45 cases in each of normal Python, \texttt{-O} and \texttt{-OO} on Windows ARM64 Python 3.12.10 and WSL2 ARM64 Python 3.14.4. This is 135 test executions per platform, not 135 distinct tests. Two exact-head x86-64 Actions runs at the publication revision passed both Python/manifest and Lean jobs (\href{\repo/actions/runs/46440998577}{run 46440998577}, \href{\repo/actions/runs/46440984759}{run 46440984759}). These are repository-reported executions; this manuscript preparation did not independently rebuild Lean or rerun all tests. The supplementary replay independently reproduced the stationary eliminant, three Sturm counts, all four finite-class count/diameter/radius/identification rows, and all four maximum lexicographic errors. The source interval enclosures, witness search and full CI matrix remain separately auditable artifacts.
+
+\subsection{Lean proof boundary}
+The pinned Lean 4.35.0 / Mathlib v4.35.0 record contains 21 checked declarations (3 core, 18 Mathlib), with no reported custom axioms, \texttt{sorry} or \texttt{admit} in final source. The real-valued statements use standard Lean dependencies \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; the generic observation-preservation and idempotence identities report no axioms.
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}\toprule
+Evidence class & Exact scope\\\midrule
+Lean kernel checked & Endpoint signs, equilibrium elimination and at-most-one nonnegative quadratic root; scalar slope identity and fast-block minor inequalities; eight boundary-face signs; reconstruction observation preservation, idempotence and two-target lower bounds; core arithmetic identities.\\
+Analytic proof & ODE existence and invariance, equilibrium existence, global attraction, Schur--Perron stability and nondegenerate saddle-node (using source interval certificate).\\
+Exact arithmetic & Stationary and threshold root isolations, fold coefficient enclosures, finite table distances and consistent minimax enumeration.\\
+Numerical replay & Euler histories, sampled trajectories, diagnostic eigenvalues and cross-platform regression checks.\\\bottomrule
+\end{tabularx}\caption{Evidence classes are deliberately non-interchangeable. No continuous-time ODE theorem, M-matrix theorem or full bifurcation theorem is claimed to be Lean-formalized. See \cite{ledger}.}\end{table}
+
+\section{Phase III: a prospective research program}
+The next bridge must earn its credibility at each stage. The pinned \src{docs/PHASE_III_RESEARCH_SPECIFICATION.md}{Phase III specification} is prospective, not preregistered or executed. It proposes independently measured self-modeling, acquisition and retention under controlled interventions, causal identifiability, resource-constrained reconstruction and recursive fidelity. At each stage, null and adverse results are acceptable outcomes.
+
+Resource matching must include resets, action transitions, output symbols, candidate tables scanned, trace predictions, filter comparisons, memory writes and evictions, stored bytes and held-out scoring calls. For language models, calls, tokens, context limits and available compute counters must also be documented. Unlike quantities cannot silently be combined into a scalar cost. Abstract operations are not measured joules, heat or thermodynamic entropy. Physical-energy comparisons require hardware measurement and a specified device boundary.
+
+The scientific question is whether independent self-modeling adds reconstruction value beyond ordinary world-model accuracy under matched information and computational budgets. A suitable design uses active system identification, sham and ablation controls, a privileged oracle as a noncomparable upper bound, and independent development and confirmatory splits. It also measures original-target fidelity across generations rather than treating a fixed point as success. Neither a positive nor a null finite-world result establishes a physical mechanism for universe generation.
+
+\section{Relationship to earlier work and limitations}
+The original trilogy provides the intellectual lineage, not a proof of every layer. Existing projects provide methods: Bounded Existence and the Dynamical Sector for invariant-box algebra; $\Psi$ Benchmark and DesignLab for measurement and prospective calibration; STRENGTH for retention/intervention ideas; LRSC for the distinction between output and underlying-field reconstruction; SharkByte for candidate independent simulation; IntentSeal and Shark Protocol for evidence binding. The \src{docs/ECOSYSTEM_INTEGRATION.md}{integration ledger} distinguishes reference-only, deferred and implemented work. No external repository is required to run the finite Python reference implementation; no private source is redistributed, and no SharkByte trace-equivalence result is claimed.
+
+Cooperative comparison, Perron--Frobenius, saddle-node theory and finite automata learning are established mathematics \cite{hirsch,angluin}. Self-modeling in artificial systems also has prior experimental literature \cite{kwiatkowski}. The repository's focused novelty audit \cite{novelty} is not a systematic literature review. The contributions here are model-specific exact threshold and stability results, an explicit finite reconstruction construction, its reproducible limitations, and the integration of these into a falsifiable research program. No priority over external research, novelty of the general triangle inequality argument, or universal emergence threshold is asserted.
+
+Open mathematical problems include global basin geometry above the threshold, parameter-general fold uniqueness, richer observation schemes and adaptive identifiability, and recursive fidelity under varying budgets. Open empirical problems include matched-control validation and replication of a $\Psi$ candidate measure. The physical mechanism gap remains: reproducing a transition law in software does not instantiate the causal powers of a physical system. A physical closure theory would require a concrete mechanism, resource accounting, an independently specified equivalence relation and distinctive falsifiable observations.
+
+\section{Conclusion}
+The two constructions establish complementary facts. The nonlinear model can sustain a positive locally attracting state above a certified gain threshold while retaining a stable extinction state. The finite reconstruction model can have perfectly consistent recursive fixed points that nevertheless fail to recover the original world. Together they motivate an explicitly conditional research program: establish the dynamics, measure self-modeling independently, quantify information loss and identifiability, and require faithful reconstruction under declared resources. The original closure question remains a question, not a result.
+
+\appendix
+\section{Exact threshold polynomial and replay}\label{app:poly}
+The pinned certificate isolates the critical gain ratio using the following primitive degree-seven factor of the elimination resultant:
+\begin{align*}
+ K_7(k)={}&20026353532500k^7-2341194001571880k^6\\
+ &+69234730098312996k^5-44486811092716694k^4\\
+ &-105443821764848921k^3+51179263693308400k^2\\
+ &+15258984723582600k-1027908737856000.
+\end{align*}
+The rational root count in $[134048154236/10^{11},134048154237/10^{11}]$ is one. A root of an eliminant alone need not be physical; the source certificate checks the physical branch and exact rectangle enclosure separately. The accompanying \texttt{replay.py} derives $S_7$, verifies the stationary and threshold Sturm counts and enumerates the finite family; it does not independently rederive $K_7$ or the second-order interval certificate. Run it with NumPy and SymPy. Run \texttt{figures.py} with NumPy and Matplotlib to regenerate both figures. Exact results of this supplementary replay are in \texttt{replay\_results.json}.
+
+\section{Reproduction and source custody}
+\textbf{Pinned revision:} \href{\repo/commit/\rev}{\texttt{fa89376e39182a696d4b39f1c6fdf218fa17e499}}. PR \#1 was open, ready for review and unmerged at inspection. The repository source guide \cite{repo} lists dependencies and separate evidence directories. Representative commands from the pinned instructions are:
+\begin{verbatim}
+python -m pip install -r requirements-ci.txt
+python scripts/check_test_inventory.py
+python -m unittest -v test_model
+python -m unittest discover -s tests -v
+python experiments/exact_checks.py
+python experiments/threshold_analysis.py
+python experiments/finite_family_bounds.py
+python experiments/check_reconstruction_counterexample.py
+python scripts/manage_manifests.py --check
+cd lean
+lake build TheoryOfMe
+lake build TheoryOfMeMathlib
+lake env lean TheoryOfMeMathlib.lean
+\end{verbatim}
+Repeat both test suites under \texttt{-O} and \texttt{-OO}, follow the output-directory instructions to avoid overwriting historical receipts, and inspect declaration-level axiom output. The repository reports byte-for-byte preservation and author-authorized publication of all three original PDFs. Their metadata dates (10 September 2026 for the cosmology and $\Psi$ proposal, 19 September for Book IV) are not authenticated publication dates. The separately labeled cosmology display derivative fixes a missing superscript and table overflow; the original remains authoritative. Raw execution transcripts remain private, and public sanitized transcriptions are distinct derivatives. The version-specific DOI reserved for this preprint is \href{https://doi.org/\doi}{\doi}; public registration follows Zenodo publication.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{cosmo} P. Upadhyay. \emph{A Recursive Information--Consciousness Cosmology}. Foundational conceptual manuscript. \src{original/A_Recursive_Information_Consciousness_Cosmology.pdf}{Original PDF}.
+\bibitem{psi} P. Upadhyay. \emph{Operationalizing Self-Modeling Organization: A Measurement Proposal for $\Psi$}. Proposed protocol. \src{original/Operationalizing_Self_Modeling_Organization.pdf}{Original PDF}.
+\bibitem{book} P. Upadhyay. \emph{Information Becomes the Observer}. Book IV, synthesis draft v0.1. \src{original/Information_Becomes_the_Observer_Book_IV_v0_1.pdf}{Original PDF}.
+\bibitem{repo} P. Upadhyay. \emph{The Theory of Me}. Phase II-B research repository, pinned revision stated above. \src{docs/REPRODUCING_RESULTS.md}{Reproduction guide} (30 November 2026).
+\bibitem{threshold} P. Upadhyay. \src{proofs/ENDOGENOUS_THRESHOLD_CERTIFICATE.md}{Exact endogenous threshold and fold certificate}. Phase II-B repository (2026).
+\bibitem{operator} P. Upadhyay. \src{docs/RECONSTRUCTION_OPERATOR.md}{Reconstruction operator and rooted table distance}; \src{evidence/phase2b/operator_counterexample_v2.json}{rooted counterexample record}. Phase II-B repository (2026).
+\bibitem{finite} P. Upadhyay. \src{evidence/phase2b/finite_family_bounds.json}{Finite family bounds}; \src{docs/RECONSTRUCTION_OBSTRUCTION_THEOREM.md}{finite reconstruction obstruction theorem}. Phase II-B repository (2026).
+\bibitem{audit} P. Upadhyay. \src{docs/PHASE_II_B_FINAL_AUDIT.md}{Phase II-B final research audit}. 30 November 2026.
+\bibitem{ledger} P. Upadhyay. \src{docs/FORMAL_PROOF_LEDGER.md}{Formal proof ledger}. Phase II-B repository (2026).
+\bibitem{novelty} P. Upadhyay. \src{docs/NOVELTY_AND_LITERATURE_AUDIT.md}{Focused novelty and literature audit}. Phase II-B repository (2026).
+\bibitem{hirsch} M. W. Hirsch. Systems of differential equations that are competitive or cooperative II: convergence almost everywhere. \emph{SIAM Journal on Mathematical Analysis} (1985). \href{https://doi.org/10.1137/0516030}{doi:10.1137/0516030}.
+\bibitem{angluin} D. Angluin. Learning regular sets from queries and counterexamples. \emph{Information and Computation} (1987). \href{https://doi.org/10.1016/0890-5401(87)90052-6}{doi:10.1016/0890-5401(87)90052-6}.
+\bibitem{kwiatkowski} R. Kwiatkowski and H. Lipson. Task-agnostic self-modeling machines. \emph{Science Robotics} (2019). \href{https://doi.org/10.1126/scirobotics.aau9354}{doi:10.1126/scirobotics.aau9354}.
+\end{thebibliography}
+\end{document}

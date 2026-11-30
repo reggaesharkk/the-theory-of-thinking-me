@@ -60,3 +60,4 @@ if __name__ == "__main__":
         for c in (0.2,1.0,2.5):
             r,psi,gamma=simulate(Parameters(a=a,c=c))
             print(f"{a},{c},{r:.6f},{psi:.6f},{r*psi:.6f}")
+

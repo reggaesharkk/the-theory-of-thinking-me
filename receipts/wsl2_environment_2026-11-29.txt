@@ -1,0 +1,6 @@
+WSL2 kernel: Linux 6.18.58.1-microsoft-standard-WSL2, aarch64, glibc 2.43 (host name omitted).
+Base Python: CPython 3.14.4, machine aarch64.
+Base NumPy: 2.3.5. SymPy was not installed in system Python.
+Isolated temporary virtual environment: CPython 3.14.4, system NumPy 2.3.5, SymPy 1.14.0.
+Used that isolated environment for exact checks, threshold analysis, full research harness, and regression tests.
+No system Python packages were changed.

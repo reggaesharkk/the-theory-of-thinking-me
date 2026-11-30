@@ -1,0 +1,1 @@
+test inventory and discovery: {'foundation': 5, 'phase_ii': 15, 'phase_ii_b': 25, 'discovered_foundation': 5, 'discovered_research': 40}
